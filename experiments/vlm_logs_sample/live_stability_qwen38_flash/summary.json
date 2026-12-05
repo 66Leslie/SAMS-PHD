@@ -1,0 +1,4560 @@
+{
+  "model": "qwen3.8-flash",
+  "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "enable_thinking": false,
+  "temperature": 0.0,
+  "kappa_min": 0.3,
+  "strict_list_schema": true,
+  "prompt": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+  "adapter_reference": "LLM_PHDmix/ros_ws/src/mot17_tools/scripts/vlm_mode_transition_adapter.py",
+  "cases": [
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "modes": [
+        0,
+        2
+      ],
+      "n_calls": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 20,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "strict_dominant_counts": {
+        "mode_0": 20,
+        "mode_2": 0,
+        "exact_tie": 0
+      },
+      "dominant_mode": 0,
+      "dominant_agreement": 1.0,
+      "prior_0_mean": 0.99,
+      "prior_0_std": 0.0205,
+      "prior_1_mean": 0.01,
+      "prior_1_std": 0.0205,
+      "conf_mean": 0.9825,
+      "conf_std": 0.0245,
+      "min_conf": 0.95,
+      "schema_fallbacks": 0,
+      "low_conf_count_lt_0p3": 0,
+      "lat_mean_ms": 1894.7,
+      "lat_p95_ms": 2295.7,
+      "fallback_or_error_details": []
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "modes": [
+        1,
+        2
+      ],
+      "n_calls": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 19,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 0.95,
+      "strict_dominant_counts": {
+        "mode_1": 0,
+        "mode_2": 0,
+        "exact_tie": 19
+      },
+      "dominant_mode": 1,
+      "dominant_agreement": 1.0,
+      "prior_0_mean": 0.5,
+      "prior_0_std": 0.0,
+      "prior_1_mean": 0.5,
+      "prior_1_std": 0.0,
+      "conf_mean": 0.9,
+      "conf_std": 0.0,
+      "min_conf": 0.9,
+      "schema_fallbacks": 1,
+      "low_conf_count_lt_0p3": 0,
+      "lat_mean_ms": 2476.5,
+      "lat_p95_ms": 6249.5,
+      "fallback_or_error_details": [
+        {
+          "repeat": 13,
+          "json_valid": 1,
+          "schema_valid": 0,
+          "kappa_discard": 0,
+          "error": "prior_not_list_schema_reject:type=dict",
+          "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": {\n    \"1\": 0.5,\n    \"2\": 0.5\n  },\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is located on a sidewalk adjacent to a crosswalk, an environment where both constant-velocity walking and irregular maneuvering (e.g., stopping or changing direction) are plausible.\"\n}\n```"
+        }
+      ]
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "modes": [
+        0,
+        2
+      ],
+      "n_calls": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 20,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "strict_dominant_counts": {
+        "mode_0": 0,
+        "mode_2": 0,
+        "exact_tie": 20
+      },
+      "dominant_mode": 0,
+      "dominant_agreement": 1.0,
+      "prior_0_mean": 0.5,
+      "prior_0_std": 0.0,
+      "prior_1_mean": 0.5,
+      "prior_1_std": 0.0,
+      "conf_mean": 0.9,
+      "conf_std": 0.0,
+      "min_conf": 0.9,
+      "schema_fallbacks": 0,
+      "low_conf_count_lt_0p3": 0,
+      "lat_mean_ms": 2325.7,
+      "lat_p95_ms": 2842.2,
+      "fallback_or_error_details": []
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "modes": [
+        1,
+        2
+      ],
+      "n_calls": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 19,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 0.95,
+      "strict_dominant_counts": {
+        "mode_1": 0,
+        "mode_2": 0,
+        "exact_tie": 19
+      },
+      "dominant_mode": 1,
+      "dominant_agreement": 1.0,
+      "prior_0_mean": 0.5,
+      "prior_0_std": 0.0,
+      "prior_1_mean": 0.5,
+      "prior_1_std": 0.0,
+      "conf_mean": 0.8842,
+      "conf_std": 0.0688,
+      "min_conf": 0.6,
+      "schema_fallbacks": 1,
+      "low_conf_count_lt_0p3": 0,
+      "lat_mean_ms": 2474.1,
+      "lat_p95_ms": 3321.0,
+      "fallback_or_error_details": [
+        {
+          "repeat": 15,
+          "json_valid": 1,
+          "schema_valid": 0,
+          "kappa_discard": 0,
+          "error": "prior_not_list_schema_reject:type=dict",
+          "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": {\n    \"1\": 0.5,\n    \"2\": 0.5\n  },\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in an open plaza area; while some appear to be walking straight (CV), the environment allows for free maneuvering and turning (GRW), making both motion models visually plausible without clear evidence to exclude either.\"\n}\n```"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 1,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2842.19,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or displacement trail, making both static and constant velocity states equally plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or displacement trail, making both static and constant velocity states equally plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 2,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2220.38,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or other cars to establish context, making both static and constant velocity states equally plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or other cars to establish context, making both static and constant velocity states equally plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 3,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1986.72,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or displacement evidence to exclude either static or constant velocity modes.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or displacement evidence to exclude either static or constant velocity modes."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 4,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2335.46,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or displacement cues to exclude either static or constant velocity states.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or displacement cues to exclude either static or constant velocity states."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 5,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1832.02,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or other cars to suggest movement, making both static and constant velocity models plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or other cars to suggest movement, making both static and constant velocity models plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 6,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 5878.62,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows one vehicle parked on the street and another driving through the intersection, providing visual evidence for both static and constant velocity motion modes.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows one vehicle parked on the street and another driving through the intersection, providing visual evidence for both static and constant velocity motion modes."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 7,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1782.95,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle in the upper road segment that appears to be stopped or parked near the curb, while other vehicles are visible on the roadway suggesting potential movement.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle in the upper road segment that appears to be stopped or parked near the curb, while other vehicles are visible on the roadway suggesting potential movement."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 8,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2217.0,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or other cars to establish a scene-level flow, leaving both static and constant velocity models equally plausible.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or other cars to establish a scene-level flow, leaving both static and constant velocity models equally plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 9,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2350.67,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or context to definitively rule out either static or constant velocity states.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or context to definitively rule out either static or constant velocity states."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 10,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2171.81,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or displacement evidence to exclude either static or constant velocity modes.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or displacement evidence to exclude either static or constant velocity modes."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 11,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1882.3,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single car on a road with no visible motion blur or positional change relative to static surroundings, supporting both stationary and constant velocity hypotheses.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single car on a road with no visible motion blur or positional change relative to static surroundings, supporting both stationary and constant velocity hypotheses."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 12,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1830.88,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle in the upper road segment that appears stationary or moving slowly, providing no visual evidence to exclude either static or constant velocity motion models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle in the upper road segment that appears stationary or moving slowly, providing no visual evidence to exclude either static or constant velocity motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 13,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2075.61,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single car on a road with no visible motion blur or context to definitively rule out either static or constant velocity states.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single car on a road with no visible motion blur or context to definitively rule out either static or constant velocity states."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 14,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1813.08,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle at the top which appears stationary or moving slowly in a pedestrian area, and another vehicle on the road which is likely moving.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle at the top which appears stationary or moving slowly in a pedestrian area, and another vehicle on the road which is likely moving."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 15,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2238.9,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or other cars to establish a traffic flow pattern, leaving both static and constant velocity states visually plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or other cars to establish a traffic flow pattern, leaving both static and constant velocity states visually plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 16,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2180.1,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or positional ambiguity relative to static objects, supporting both stationary and constant velocity hypotheses.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or positional ambiguity relative to static objects, supporting both stationary and constant velocity hypotheses."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 17,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2590.25,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle in an intersection with no visible motion blur or displacement trails to distinguish between static and moving states.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle in an intersection with no visible motion blur or displacement trails to distinguish between static and moving states."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 18,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1600.29,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single car on a road with no visible motion blur or context to definitively rule out either static or constant velocity states.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single car on a road with no visible motion blur or context to definitively rule out either static or constant velocity states."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 19,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2457.81,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle on a road with no visible motion blur or other cars to establish a scene-level flow, leaving both static and constant velocity states equally plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle on a road with no visible motion blur or other cars to establish a scene-level flow, leaving both static and constant velocity states equally plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "deathcircle_car",
+      "scene": "SDD deathCircle (roundabout)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450/img1/000001.jpg",
+      "repeat": 20,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 0,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2226.32,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single vehicle in an intersection with no motion blur or trail to indicate movement, leaving both static and constant velocity states visually plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a single vehicle in an intersection with no motion blur or trail to indicate movement, leaving both static and constant velocity states visually plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 1,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2720.33,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians walking on paved paths and grassy areas, exhibiting both straight-line trajectories and slight directional changes typical of human locomotion.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians walking on paved paths and grassy areas, exhibiting both straight-line trajectories and slight directional changes typical of human locomotion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 2,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2045.56,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) scattered across a plaza and grassy areas with no visible motion blur or directional trails to indicate specific movement patterns.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) scattered across a plaza and grassy areas with no visible motion blur or directional trails to indicate specific movement patterns."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 3,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2353.73,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians walking on paved paths and open areas, which is consistent with both constant velocity motion and locally irregular maneuvering.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians walking on paved paths and open areas, which is consistent with both constant velocity motion and locally irregular maneuvering."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 4,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2813.62,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in straight lines while others are positioned near trees or benches where they might be standing still or maneuvering irregularly.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in straight lines while others are positioned near trees or benches where they might be standing still or maneuvering irregularly."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 5,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2045.84,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in a plaza; some appear to be walking steadily along paths while others are standing or maneuvering near the grassy areas, providing visual evidence for both constant velocity and irregular motion modes.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians in a plaza; some appear to be walking steadily along paths while others are standing or maneuvering near the grassy areas, providing visual evidence for both constant velocity and irregular motion modes."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 6,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2575.79,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"Visible pedestrians exhibit diverse behaviors including walking along paths and standing still.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "Visible pedestrians exhibit diverse behaviors including walking along paths and standing still."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 7,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2578.68,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) scattered across a plaza and grassy areas; some appear to be walking in straight paths while others are near trees or benches where they might stop or change direction, supporting both constant velocity and maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) scattered across a plaza and grassy areas; some appear to be walking in straight paths while others are near trees or benches where they might stop or change direction, supporting both constant velocity and maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 8,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2248.9,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets distributed across a wide pedestrian area with no visible directional flow or alignment, supporting both constant velocity and maneuvering motion models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets distributed across a wide pedestrian area with no visible directional flow or alignment, supporting both constant velocity and maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 9,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2199.24,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in straight paths while others are near structures or dispersed, supporting both constant velocity and maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in straight paths while others are near structures or dispersed, supporting both constant velocity and maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 10,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2400.45,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"Visible pedestrians exhibit diverse behaviors including walking and standing, supporting both constant velocity and maneuvering models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "Visible pedestrians exhibit diverse behaviors including walking and standing, supporting both constant velocity and maneuvering models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 11,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 3320.98,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) distributed across a wide open plaza and grassy areas with no visible obstacles or crowd bottlenecks that would force irregular maneuvers, making both constant velocity and general random walk models equally plausible for short-horizon tracking.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) distributed across a wide open plaza and grassy areas with no visible obstacles or crowd bottlenecks that would force irregular maneuvers, making both constant velocity and general random walk models equally plausible for short-horizon tracking."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 12,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2419.61,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple people in a plaza with some appearing to walk straight and others standing or maneuvering near the grass.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple people in a plaza with some appearing to walk straight and others standing or maneuvering near the grass."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 13,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2450.23,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [\n    1,\n    2\n  ],\n  \"excluded_modes\": [],\n  \"prior\": [\n    0.5,\n    0.5\n  ],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in an open plaza area, a scene where individuals may either walk at a steady pace or change direction and speed.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians in an open plaza area, a scene where individuals may either walk at a steady pace or change direction and speed."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 14,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1930.86,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small figures on a paved plaza with no visible motion blur or directional streaks, leaving both irregular maneuvering and constant velocity as plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small figures on a paved plaza with no visible motion blur or directional streaks, leaving both irregular maneuvering and constant velocity as plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 15,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 0,
+      "kappa_discard": 0,
+      "prior_0": null,
+      "prior_1": null,
+      "dominant_mode": null,
+      "dominance_category": null,
+      "confidence": null,
+      "infer_ms": 3404.41,
+      "error": "prior_not_list_schema_reject:type=dict",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": {\n    \"1\": 0.5,\n    \"2\": 0.5\n  },\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in an open plaza area; while some appear to be walking straight (CV), the environment allows for free maneuvering and turning (GRW), making both motion models visually plausible without clear evidence to exclude either.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": {
+          "1": 0.5,
+          "2": 0.5
+        },
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians in an open plaza area; while some appear to be walking straight (CV), the environment allows for free maneuvering and turning (GRW), making both motion models visually plausible without clear evidence to exclude either."
+      },
+      "compiled": {
+        "accepted": false,
+        "fallback": "neutral_prior",
+        "reason": "prior_not_list_schema_reject:type=dict",
+        "confidence": null,
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.97,
+          0.03,
+          0.03,
+          0.97
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 16,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1912.62,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in an open plaza area, where individuals may either walk at a steady pace or change direction and speed, supporting both motion models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians in an open plaza area, where individuals may either walk at a steady pace or change direction and speed, supporting both motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 17,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2795.38,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"Visible pedestrians appear as small, isolated figures on open walkways and grass with no motion blur or directional cues to exclude either constant velocity or maneuvering.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "Visible pedestrians appear as small, isolated figures on open walkways and grass with no motion blur or directional cues to exclude either constant velocity or maneuvering."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 18,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2375.66,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in relatively straight paths while others are scattered or potentially maneuvering, providing no clear visual evidence to exclude either constant velocity or irregular motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple small targets (people) distributed across a plaza and grassy areas, with some appearing to walk in relatively straight paths while others are scattered or potentially maneuvering, providing no clear visual evidence to exclude either constant velocity or irregular motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 19,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.6,
+      "infer_ms": 2194.06,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.6,\n  \"reason\": \"Visible pedestrians appear as small, indistinct blobs on walkways and grass with no discernible motion blur or directional cues to exclude either maneuvering or constant velocity models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.6,
+        "reason": "Visible pedestrians appear as small, indistinct blobs on walkways and grass with no discernible motion blur or directional cues to exclude either maneuvering or constant velocity models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.2,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.9565,
+          0.0435,
+          0.0435,
+          0.9565
+        ]
+      }
+    },
+    {
+      "case": "hyang_person",
+      "scene": "SDD hyang (campus plaza)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker/img1/000001.jpg",
+      "repeat": 20,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2696.36,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians in an open plaza area, some walking along straight paths and others potentially maneuvering or standing, supporting both constant velocity and irregular motion models.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows multiple pedestrians in an open plaza area, some walking along straight paths and others potentially maneuvering or standing, supporting both constant velocity and irregular motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 1,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 2031.25,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked within marked spaces and aligned with the curb, indicating a static state.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked within marked spaces and aligned with the curb, indicating a static state."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 2,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1944.79,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces with no evidence of movement or active traffic.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces with no evidence of movement or active traffic."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 3,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1867.6,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces with no evidence of motion or displacement.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces with no evidence of motion or displacement."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 4,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1641.78,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"The image shows a single frame of cars parked in marked spaces with no visual evidence of motion.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "The image shows a single frame of cars parked in marked spaces with no visual evidence of motion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 5,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 1831.42,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 0.95,\n  \"reason\": \"All visible cars are parked within marked stalls and aligned with the curb, indicating a static state.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 0.95,
+        "reason": "All visible cars are parked within marked stalls and aligned with the curb, indicating a static state."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          0.975,
+          0.025
+        ],
+        "transition_matrix": [
+          0.99375,
+          0.00625,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 6,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1732.64,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked within marked spaces and aligned with curbs, indicating a static state.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked within marked spaces and aligned with curbs, indicating a static state."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 7,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1671.25,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces and appear stationary.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces and appear stationary."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 8,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 2175.19,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces and aligned with static objects like trees and curbs, indicating no motion.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces and aligned with static objects like trees and curbs, indicating no motion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 9,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.95,
+      "prior_1": 0.05,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 2135.49,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.95, 0.05],\n  \"confidence\": 0.95,\n  \"reason\": \"The image shows a parking lot with numerous stationary vehicles, strongly supporting the static mode as the primary motion prior.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.95,
+          0.05
+        ],
+        "confidence": 0.95,
+        "reason": "The image shows a parking lot with numerous stationary vehicles, strongly supporting the static mode as the primary motion prior."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          0.999804,
+          0.000196
+        ],
+        "mode_priors": [
+          0.974814,
+          0.025186
+        ],
+        "transition_matrix": [
+          0.993732,
+          0.006268,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 10,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1649.32,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces with no evidence of movement or open road access.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces with no evidence of movement or open road access."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 11,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 2233.85,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 0.95,\n  \"reason\": \"All visible cars are aligned within marked parking stalls with no motion blur or displacement, indicating they are stationary.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 0.95,
+        "reason": "All visible cars are aligned within marked parking stalls with no motion blur or displacement, indicating they are stationary."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          0.975,
+          0.025
+        ],
+        "transition_matrix": [
+          0.99375,
+          0.00625,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 12,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1631.47,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces and aligned with the curb, indicating they are stationary.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces and aligned with the curb, indicating they are stationary."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 13,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 1586.92,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 0.95,\n  \"reason\": \"All visible cars are parked in designated spaces with no evidence of movement or traffic flow.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 0.95,
+        "reason": "All visible cars are parked in designated spaces with no evidence of movement or traffic flow."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          0.975,
+          0.025
+        ],
+        "transition_matrix": [
+          0.99375,
+          0.00625,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 14,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1620.8,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces and appear stationary.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces and appear stationary."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 15,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.95,
+      "prior_1": 0.05,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 2329.78,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.95, 0.05],\n  \"confidence\": 0.95,\n  \"reason\": \"The image shows a parking lot with numerous vehicles parked in designated spaces, strongly indicating that the primary motion state for cars in this scene is static.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.95,
+          0.05
+        ],
+        "confidence": 0.95,
+        "reason": "The image shows a parking lot with numerous vehicles parked in designated spaces, strongly indicating that the primary motion state for cars in this scene is static."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          0.999804,
+          0.000196
+        ],
+        "mode_priors": [
+          0.974814,
+          0.025186
+        ],
+        "transition_matrix": [
+          0.993732,
+          0.006268,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 16,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1611.7,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces and appear stationary.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces and appear stationary."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 17,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1976.39,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are aligned within marked parking spaces and show no evidence of motion or displacement.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are aligned within marked parking spaces and show no evidence of motion or displacement."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 18,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.95,
+      "prior_1": 0.05,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 2243.45,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.95, 0.05],\n  \"confidence\": 0.95,\n  \"reason\": \"The image shows a parking lot with numerous stationary vehicles, strongly supporting the static mode as the primary motion prior.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.95,
+          0.05
+        ],
+        "confidence": 0.95,
+        "reason": "The image shows a parking lot with numerous stationary vehicles, strongly supporting the static mode as the primary motion prior."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          0.999804,
+          0.000196
+        ],
+        "mode_priors": [
+          0.974814,
+          0.025186
+        ],
+        "transition_matrix": [
+          0.993732,
+          0.006268,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 19,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.95,
+      "prior_1": 0.05,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 0.95,
+      "infer_ms": 2295.73,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [0, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.95, 0.05],\n  \"confidence\": 0.95,\n  \"reason\": \"The image shows a parking lot with all vehicles stationary in marked spaces.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          0,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.95,
+          0.05
+        ],
+        "confidence": 0.95,
+        "reason": "The image shows a parking lot with all vehicles stationary in marked spaces."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.9,
+        "guided_priors_pre_blend": [
+          0.999804,
+          0.000196
+        ],
+        "mode_priors": [
+          0.974814,
+          0.025186
+        ],
+        "transition_matrix": [
+          0.993732,
+          0.006268,
+          0.8565,
+          0.1435
+        ]
+      }
+    },
+    {
+      "case": "nexus_car",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "car",
+      "allowed_model_ids": [
+        0,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 20,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 1.0,
+      "prior_1": 0.0,
+      "dominant_mode": 0,
+      "dominance_category": "strict_0",
+      "confidence": 1.0,
+      "infer_ms": 1684.04,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [0],\n  \"excluded_modes\": [2],\n  \"prior\": [1.0],\n  \"confidence\": 1.0,\n  \"reason\": \"All visible cars are parked in designated spaces with no evidence of movement or displacement.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          0
+        ],
+        "excluded_modes": [
+          2
+        ],
+        "prior": [
+          1.0
+        ],
+        "confidence": 1.0,
+        "reason": "All visible cars are parked in designated spaces with no evidence of movement or displacement."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 3.0,
+        "guided_priors_pre_blend": [
+          1.0,
+          0.0
+        ],
+        "mode_priors": [
+          1.0,
+          0.0
+        ],
+        "transition_matrix": [
+          0.995,
+          0.005,
+          0.9,
+          0.1
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 1,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1717.39,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is walking on a sidewalk, which supports both constant velocity and irregular motion modes.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The visible pedestrian is walking on a sidewalk, which supports both constant velocity and irregular motion modes."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 2,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2069.53,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is walking on a straight sidewalk path, which supports constant velocity motion, but natural human gait variations also make the maneuvering model plausible.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The visible pedestrian is walking on a straight sidewalk path, which supports constant velocity motion, but natural human gait variations also make the maneuvering model plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 3,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1986.99,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian walking on the sidewalk with no visible evidence of irregular maneuvering or stopping.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian walking on the sidewalk with no visible evidence of irregular maneuvering or stopping."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 4,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1694.76,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a straight sidewalk, which is consistent with both constant velocity and general random walk motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a straight sidewalk, which is consistent with both constant velocity and general random walk motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 5,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1545.05,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a sidewalk, which is consistent with both constant velocity and maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a sidewalk, which is consistent with both constant velocity and maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 6,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2182.59,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a sidewalk, which is consistent with both constant velocity and irregular maneuvering motion.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a sidewalk, which is consistent with both constant velocity and irregular maneuvering motion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 7,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2193.12,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a straight sidewalk, which is consistent with both constant velocity and general random walk motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a straight sidewalk, which is consistent with both constant velocity and general random walk motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 8,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 6249.52,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"A person is visible walking on the sidewalk in the upper right quadrant of the image.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "A person is visible walking on the sidewalk in the upper right quadrant of the image."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 9,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2227.25,
+      "error": "",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and irregular maneuvering motion.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and irregular maneuvering motion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 10,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2187.98,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian on the sidewalk, where walking motion can be modeled as either constant velocity or irregular maneuvering.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian on the sidewalk, where walking motion can be modeled as either constant velocity or irregular maneuvering."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 11,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2298.75,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is walking on a straight sidewalk path, which supports constant velocity motion, but natural human gait variations and potential maneuvers keep the irregular motion mode plausible.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The visible pedestrian is walking on a straight sidewalk path, which supports constant velocity motion, but natural human gait variations and potential maneuvers keep the irregular motion mode plausible."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 12,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2456.68,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 13,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 0,
+      "kappa_discard": 0,
+      "prior_0": null,
+      "prior_1": null,
+      "dominant_mode": null,
+      "dominance_category": null,
+      "confidence": null,
+      "infer_ms": 2276.42,
+      "error": "prior_not_list_schema_reject:type=dict",
+      "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": {\n    \"1\": 0.5,\n    \"2\": 0.5\n  },\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is located on a sidewalk adjacent to a crosswalk, an environment where both constant-velocity walking and irregular maneuvering (e.g., stopping or changing direction) are plausible.\"\n}\n```",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": {
+          "1": 0.5,
+          "2": 0.5
+        },
+        "confidence": 0.9,
+        "reason": "The visible pedestrian is located on a sidewalk adjacent to a crosswalk, an environment where both constant-velocity walking and irregular maneuvering (e.g., stopping or changing direction) are plausible."
+      },
+      "compiled": {
+        "accepted": false,
+        "fallback": "neutral_prior",
+        "reason": "prior_not_list_schema_reject:type=dict",
+        "confidence": null,
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.97,
+          0.03,
+          0.03,
+          0.97
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 14,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1524.25,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and irregular maneuvering motion.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian walking on the sidewalk, which is consistent with both constant velocity and irregular maneuvering motion."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 15,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2147.53,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a sidewalk, which is consistent with both constant velocity and irregular maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a sidewalk, which is consistent with both constant velocity and irregular maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 16,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 2987.42,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The visible person on the sidewalk exhibits a posture and context consistent with walking, supporting both constant velocity and irregular maneuvering motion models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The visible person on the sidewalk exhibits a posture and context consistent with walking, supporting both constant velocity and irregular maneuvering motion models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 17,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 6731.59,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian on a sidewalk with no visible motion blur or trajectory history to distinguish between constant velocity and maneuvering.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a pedestrian on a sidewalk with no visible motion blur or trajectory history to distinguish between constant velocity and maneuvering."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 18,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1660.24,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a person walking on a sidewalk, which is consistent with both constant velocity motion and irregular maneuvering.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a person walking on a sidewalk, which is consistent with both constant velocity motion and irregular maneuvering."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 19,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1721.39,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The visible pedestrian is walking on a paved path with no immediate obstacles or turns, supporting both constant velocity and general random walk models.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The visible pedestrian is walking on a paved path with no immediate obstacles or turns, supporting both constant velocity and general random walk models."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    },
+    {
+      "case": "nexus_person",
+      "scene": "SDD nexus (parking lot)",
+      "target_type": "person",
+      "allowed_model_ids": [
+        1,
+        2
+      ],
+      "image": "data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050/img1/000001.jpg",
+      "repeat": 20,
+      "model": "qwen3.8-flash",
+      "http_ok": 1,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "kappa_discard": 0,
+      "prior_0": 0.5,
+      "prior_1": 0.5,
+      "dominant_mode": 1,
+      "dominance_category": "exact_tie",
+      "confidence": 0.9,
+      "infer_ms": 1670.56,
+      "error": "",
+      "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a static parking lot scene with no visible persons to provide motion evidence for either mode.\"\n}",
+      "descriptor": {
+        "active_modes": [
+          1,
+          2
+        ],
+        "excluded_modes": [],
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "confidence": 0.9,
+        "reason": "The image shows a static parking lot scene with no visible persons to provide motion evidence for either mode."
+      },
+      "compiled": {
+        "accepted": true,
+        "gamma": 2.8,
+        "guided_priors_pre_blend": [
+          0.5,
+          0.5
+        ],
+        "mode_priors": [
+          0.5,
+          0.5
+        ],
+        "transition_matrix": [
+          0.94975,
+          0.05025,
+          0.05025,
+          0.94975
+        ]
+      }
+    }
+  ]
+}

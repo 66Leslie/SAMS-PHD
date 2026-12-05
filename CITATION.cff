@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or the unified qwen3.8-flash benchmark logs, please cite the SAMS-PHD software/manuscript (under review)."
+title: "SAMS-PHD: Scene-Aware Multi-Mode Semantic PHD Filtering for Multi-Target Tracking"
+type: software
+version: 2.0.0
+authors:
+  - family-names: Zhao
+    given-names: Xuewen
+  - family-names: Dames
+    given-names: Philip
+  - family-names: Chen
+    given-names: Jun
+repository-code: "https://github.com/66Leslie/SAMS-PHD"
+license: MIT
+keywords:
+  - multi-target tracking
+  - PHD filter
+  - random finite sets
+  - vision-language models
+  - multi-mode filtering
+  - ROS

@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.swp
+ros_ws/build
+ros_ws/devel
+ros_ws/install
+ros_ws/log

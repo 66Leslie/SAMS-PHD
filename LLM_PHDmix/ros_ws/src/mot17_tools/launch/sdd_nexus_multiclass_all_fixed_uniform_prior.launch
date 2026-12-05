@@ -1,0 +1,187 @@
+<launch>
+  <arg name="sphd_root" default="$(env HOME)/project/SPHD" />
+
+  <arg name="seq" default="$(arg sphd_root)/data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050" />
+  <arg name="frame_start" default="1" />
+  <arg name="frame_end" default="-1" />
+  <arg name="map_width" default="40.0" />
+  <arg name="map_height" default="60.33519553072626" />
+  <arg name="grid_res" default="0.2" />
+  <arg name="num_targets" default="1.0" />
+  <arg name="dt" default="0.0333333333" />
+  <arg name="publisher_rate" default="10.0" />
+  <arg name="post_run_sleep_sec" default="5.0" />
+  <arg name="defer_predict_until_first_measurement" default="true" />
+  <arg name="measurement_driven_predict" default="true" />
+  <arg name="measurement_dt" default="$(arg dt)" />
+  <arg name="measurement_predict_max_steps" default="4" />
+  <arg name="rebuild_predictor_on_first_measurement" default="true" />
+  <arg name="loop" default="false" />
+  <arg name="publish_image" default="false" />
+  <arg name="image_topic" default="/mot17/image/compressed" />
+  <arg name="map_yaml" default="$(arg seq)/auto_map/empty_200x302.yaml" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/debug/ospa_nexus_multiclass_all_fixed_uniform_prior.txt" />
+  <arg name="ospa_peak_threshold" default="0.00001" />
+  <arg name="rng_seed" default="0" />
+  <arg name="timing_filename" default="" />
+
+  <arg name="sensor_config_file" default="$(find phd_sensor)/config/range_bearing_sensor_sdd_person_biker_car.yaml" />
+  <arg name="person_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17_person_loose.yaml" />
+  <arg name="person_cv_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17.yaml" />
+  <arg name="biker_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_biker_medium.yaml" />
+  <arg name="biker_grw_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17.yaml" />
+  <arg name="car_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_car_tight.yaml" />
+  <arg name="static_motion_config_file" default="$(find phd_filter)/config/static_motion_model.yaml" />
+
+  <arg name="person_default_model_id" default="1" />
+  <arg name="biker_default_model_id" default="2" />
+  <arg name="car_default_model_id" default="2" />
+
+  <arg name="person_mode_priors" default="[0.5, 0.5]" />
+  <arg name="biker_mode_priors" default="[0.5, 0.5]" />
+  <arg name="car_mode_priors" default="[0.5, 0.5]" />
+  <arg name="person_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+  <arg name="biker_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+  <arg name="car_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+
+  <rosparam ns="phd_filter">
+    initialize_map: false
+    max_value: 0.05
+    map_frame: "map"
+    origin_x: "$(eval -1.0*arg('map_width')/2.0)"
+    origin_y: "$(eval -1.0*arg('map_height')/2.0)"
+    num_particles_birth: 50
+    num_particles_birth_per_measurement: 10
+    frac_birth_measurement: 0.3
+    resample_method: 2
+    resample_every_n: 1
+    num_particles_max: 12000
+    motion:
+      dt: 0.0333333333
+      motion_models: {person: 1, biker: 2, car: 2}
+  </rosparam>
+  <param name="phd_filter/motion/motion_models/person" value="$(arg person_default_model_id)" />
+  <param name="phd_filter/motion/motion_models/biker" value="$(arg biker_default_model_id)" />
+  <param name="phd_filter/motion/motion_models/car" value="$(arg car_default_model_id)" />
+  <param name="phd_filter/motion/dt" value="$(arg dt)" />
+  <group ns="phd_filter/motion/multimode" clear_params="true" />
+
+  <rosparam ns="phd_filter/motion/multimode" subst_value="true">
+    person:
+      enabled: true
+      model_ids: [1, 2]
+      mode_priors: $(arg person_mode_priors)
+      transition_matrix: $(arg person_transition_matrix)
+    biker:
+      enabled: true
+      model_ids: [1, 2]
+      mode_priors: $(arg biker_mode_priors)
+      transition_matrix: $(arg biker_transition_matrix)
+    car:
+      enabled: true
+      model_ids: [0, 2]
+      mode_priors: $(arg car_mode_priors)
+      transition_matrix: $(arg car_transition_matrix)
+  </rosparam>
+
+  <rosparam file="$(arg sensor_config_file)" ns="phd_filter/sensor" command="load" />
+  <rosparam file="$(arg person_motion_config_file)" ns="phd_filter/motion/person" command="load" />
+  <rosparam file="$(arg biker_motion_config_file)" ns="phd_filter/motion/biker" command="load" />
+  <rosparam file="$(arg car_motion_config_file)" ns="phd_filter/motion/car" command="load" />
+
+  <rosparam file="$(arg person_motion_config_file)" ns="phd_filter/motion/person/mode_1" command="load" />
+  <rosparam file="$(arg person_cv_motion_config_file)" ns="phd_filter/motion/person/mode_2" command="load" />
+  <rosparam file="$(arg biker_grw_motion_config_file)" ns="phd_filter/motion/biker/mode_1" command="load" />
+  <rosparam file="$(arg biker_motion_config_file)" ns="phd_filter/motion/biker/mode_2" command="load" />
+  <rosparam file="$(arg static_motion_config_file)" ns="phd_filter/motion/car/mode_0" command="load" />
+  <rosparam file="$(arg car_motion_config_file)" ns="phd_filter/motion/car/mode_2" command="load" />
+
+  <param name="phd_filter/motion/person/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/person/mode_1/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/mode_1/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/mode_1/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/mode_1/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/mode_1/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/person/mode_2/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/mode_2/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/mode_2/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <param name="phd_filter/motion/biker/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_1/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/mode_1/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/mode_1/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/mode_1/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_1/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_2/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/mode_2/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/mode_2/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <param name="phd_filter/motion/car/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/car/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/car/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/car/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/car/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/car/mode_0/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/car/mode_0/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/car/mode_0/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/car/mode_0/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/car/mode_0/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/car/mode_2/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/car/mode_2/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/car/mode_2/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/car/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/car/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <node name="phd_filter" pkg="phd_filter" type="phd_filter_range_bearing_node" output="screen">
+    <param name="num_targets" value="$(arg num_targets)" />
+    <param name="width" value="$(arg map_width)" />
+    <param name="height" value="$(arg map_height)" />
+    <param name="grid_res" value="$(arg grid_res)" />
+    <param name="origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+    <param name="origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+    <param name="map_frame" value="map" />
+    <param name="ospa_filename" value="$(arg ospa_filename)" />
+    <param name="ospa_peak_threshold" type="double" value="$(arg ospa_peak_threshold)" />
+    <param name="rng_seed" value="$(arg rng_seed)" />
+    <param name="timing_filename" value="$(arg timing_filename)" />
+    <param name="defer_predict_until_first_measurement" value="$(arg defer_predict_until_first_measurement)" />
+    <param name="measurement_driven_predict" value="$(arg measurement_driven_predict)" />
+    <param name="measurement_dt" value="$(arg measurement_dt)" />
+    <param name="measurement_predict_max_steps" value="$(arg measurement_predict_max_steps)" />
+    <param name="rebuild_predictor_on_first_measurement" value="$(arg rebuild_predictor_on_first_measurement)" />
+    <param name="internal_switch/enabled" value="false" />
+  </node>
+
+  <node name="mot17_publisher_multiclass" pkg="mot17_tools" type="mot17_publisher_multiclass.py" output="screen" required="true">
+    <param name="seq_path" value="$(arg seq)" />
+    <param name="frame_start" value="$(arg frame_start)" />
+    <param name="frame_end" value="$(arg frame_end)" />
+    <param name="map_width" value="$(arg map_width)" />
+    <param name="map_height" value="$(arg map_height)" />
+    <param name="map_frame" value="map" />
+    <param name="rate" value="$(arg publisher_rate)" />
+    <param name="loop" value="$(arg loop)" />
+    <param name="wait_for_subscribers" value="true" />
+    <param name="wait_timeout_sec" value="30.0" />
+    <param name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <param name="publish_image" value="$(arg publish_image)" />
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="default_type" value="person" />
+    <rosparam param="class_id_to_type">{'1': 'person', '2': 'biker', '3': 'car'}</rosparam>
+    <param name="wait_for_vlm_decision" value="false" />
+  </node>
+
+  <node name="map_server" pkg="map_server" type="map_server" output="screen" args="$(arg map_yaml)" />
+</launch>

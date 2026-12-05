@@ -1,0 +1,20 @@
+bearing_max: deg(180.0)
+bearing_min: deg(-180.0)
+range_max: 60.0
+range_min: 0.0
+std_dev_rr: 0.1
+std_dev_rb: 0.0
+std_dev_bb: deg(2.0)
+kappa: 0.0100
+skip_beams: 1
+target_diam: 0.5
+intensity_threshold: 11000.0
+
+det_prob:
+  - {range: 0.00, prob: 0.99}
+  - {range: 60.00, prob: 0.95}
+
+target_types: ['car']
+confusion_matrix: [1.0]
+
+map_service: ""

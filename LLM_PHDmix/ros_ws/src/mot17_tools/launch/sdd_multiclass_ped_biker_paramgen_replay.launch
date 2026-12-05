@@ -1,0 +1,96 @@
+<launch>
+  <arg name="sphd_root" default="$(optenv SPHD_ROOT /workspace/SPHD)" />
+  <arg name="replay_source_dir" default="" />
+  <arg name="seq" default="$(arg sphd_root)/data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker" />
+  <arg name="frame_start" default="1" />
+  <arg name="frame_end" default="-1" />
+  <arg name="map_width" default="40.0" />
+  <arg name="map_height" default="30.0" />
+  <arg name="map_yaml" default="$(find maps)/empty_40x30/empty_40x30.yaml" />
+  <arg name="dt" default="0.0333333333" />
+  <arg name="birth_rate" default="0.01" />
+  <arg name="num_particles_birth" default="50" />
+  <arg name="num_particles_birth_per_measurement" default="10" />
+  <arg name="frac_birth_measurement" default="0.3" />
+  <arg name="publisher_rate" default="15.0" />
+  <arg name="post_run_sleep_sec" default="3.0" />
+  <arg name="publish_empty_target_frame_marker" default="false" />
+  <arg name="rng_seed" default="0" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/debug/ospa_ped_biker_paramgen_replay.txt" />
+  <arg name="apply_mode_params" default="false" />
+  <arg name="preserve_birth_rate" default="true" />
+  <arg name="vlm_confidence_threshold" default="0.0" />
+  <arg name="person_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_apply_person.csv" />
+  <arg name="biker_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_apply_biker.csv" />
+
+  <include file="$(arg sphd_root)/LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_multiclass_ped_biker_paramgen.launch">
+    <arg name="sphd_root" value="$(arg sphd_root)" />
+    <arg name="seq" value="$(arg seq)" />
+    <arg name="frame_start" value="$(arg frame_start)" />
+    <arg name="frame_end" value="$(arg frame_end)" />
+    <arg name="map_width" value="$(arg map_width)" />
+    <arg name="map_height" value="$(arg map_height)" />
+    <arg name="map_yaml" value="$(arg map_yaml)" />
+    <arg name="dt" value="$(arg dt)" />
+    <arg name="birth_rate" value="$(arg birth_rate)" />
+    <arg name="num_particles_birth" value="$(arg num_particles_birth)" />
+    <arg name="num_particles_birth_per_measurement" value="$(arg num_particles_birth_per_measurement)" />
+    <arg name="frac_birth_measurement" value="$(arg frac_birth_measurement)" />
+    <arg name="publisher_rate" value="$(arg publisher_rate)" />
+    <arg name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <arg name="publish_empty_target_frame_marker" value="$(arg publish_empty_target_frame_marker)" />
+    <arg name="publish_image" value="false" />
+    <arg name="ospa_filename" value="$(arg ospa_filename)" />
+    <arg name="use_vlm_param_init" value="false" />
+    <arg name="wait_for_vlm_init" value="true" />
+    <arg name="vlm_gate_topic" value="/vlm/applied" />
+    <arg name="vlm_applied_topic" value="/vlm/applied" />
+    <arg name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <arg name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <arg name="vlm_confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+  </include>
+
+  <param name="phd_filter/rng_seed" type="int" value="$(arg rng_seed)" />
+
+  <node name="vlm_decision_replay_ped_biker" pkg="mot17_tools" type="vlm_decision_replay.py" output="screen">
+    <param name="source_dir" value="$(arg replay_source_dir)" />
+    <param name="replay_mode" value="init_only" />
+    <param name="target_types" value="person,biker" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="min_subscribers" value="2" />
+    <param name="initial_delay_sec" value="1.5" />
+    <param name="repeat_count" value="1" />
+    <param name="keep_alive_sec" value="3.0" />
+    <param name="frame" value="1" />
+  </node>
+
+  <node name="vlm_multimodel_param_adapter_person_replay" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+    <param name="type" value="person" />
+    <param name="mode_ids" value="1,2" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="transition_service" value="/phd_filter/set_mode_transition" />
+    <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+    <param name="applied_topic" value="/vlm/applied" />
+    <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <param name="mode_min_priors" value="[0.35, 0.20]" />
+    <param name="mode_max_priors" value="[0.80, 0.65]" />
+    <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <param name="log_csv" value="$(arg person_vlm_apply_log_csv)" />
+  </node>
+
+  <node name="vlm_multimodel_param_adapter_biker_replay" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+    <param name="type" value="biker" />
+    <param name="mode_ids" value="1,2" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="transition_service" value="/phd_filter/set_mode_transition" />
+    <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+    <param name="applied_topic" value="/vlm/applied" />
+    <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <param name="mode_min_priors" value="[0.15, 0.55]" />
+    <param name="mode_max_priors" value="[0.45, 0.85]" />
+    <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <param name="log_csv" value="$(arg biker_vlm_apply_log_csv)" />
+  </node>
+</launch>

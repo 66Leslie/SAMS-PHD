@@ -1,0 +1,44 @@
+# ROS / catkin generated
+**/build/
+**/build_mnt/
+**/devel/
+**/devel_mnt/
+**/install/
+**/logs/
+**/.catkin_tools/
+**/tmp/
+.ros/
+
+# Local datasets, runs, and generated artifacts
+/data/
+/runs/
+/output/
+/paper_artifacts/
+/third_party/
+LLM_PHDmix/stonesoup/Stone-Soup/
+
+# Manuscript and presentation material
+/VLM_SPHD/
+/docs/
+/jun_revised.tex
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Python
+**/__pycache__/
+*.py[cod]
+
+# Local media and editor state
+*.mp4
+*.pptx
+.vscode/
+.idea/
+.claude/
+.DS_Store
+
+# Backward-compatible local link
+/video_data

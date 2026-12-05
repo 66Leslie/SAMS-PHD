@@ -1,0 +1,194 @@
+<launch>
+  <!-- Repo root (Docker exports SPHD_ROOT=/workspace/SPHD; otherwise fall back to the old layout). -->
+  <arg name="sphd_root" default="$(eval optenv('SPHD_ROOT', env('HOME') + '/project/SPHD'))" />
+
+  <!-- Data & outputs (defaults match repo layout: `data/` and `runs/`) -->
+  <arg name="seq" default="$(arg sphd_root)/data/MOT17/train/MOT17-04-FRCNN" />
+  <arg name="frame_start" default="1" />
+  <!-- Use -1 to auto-run to the sequence's last frame (seqinfo.ini: seqLength). -->
+  <arg name="frame_end" default="-1" />
+  <arg name="map_metric_file" default="$(find mot17_tools)/config/map_metric_mot17.yaml" />
+  <arg name="grid_res" default="0.2" />
+  <arg name="num_targets" default="1.0" />
+  <arg name="dt" default="0.033" />
+  <!-- 0=static, 1=GRW, 2=const-vel -->
+  <arg name="default_motion_model_id" default="1" />
+  <arg name="publisher_rate" default="25.0" />
+  <arg name="post_run_sleep_sec" default="2.0" />
+  <arg name="defer_predict_until_first_measurement" default="true" />
+  <arg name="measurement_driven_predict" default="true" />
+  <arg name="measurement_dt" default="$(eval 1.0/float(arg('publisher_rate')))" />
+  <arg name="measurement_predict_max_steps" default="4" />
+  <arg name="rebuild_predictor_on_first_measurement" default="true" />
+  <arg name="rviz" default="false" />
+  <arg name="rviz_config" default="$(find mot17_tools)/launch/mot17_topics.rviz" />
+  <arg name="loop" default="false" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/ospa_log.txt" />
+  <arg name="ospa_peak_threshold" default="0.00001" />
+  <arg name="rng_seed" default="0" />
+  <arg name="timing_filename" default="" />
+  <arg name="use_map_server" default="true" />
+  <arg name="map_yaml" default="$(find maps)/empty_40x22_5/empty_40x22_5.yaml" />
+  <arg name="internal_switch_enabled" default="false" />
+  <arg name="internal_switch_log_csv" default="" />
+  <arg name="publish_image" default="false" />
+  <arg name="image_topic" default="/mot17/image/compressed" />
+  <arg name="sync_image_to_processed_frame" default="false" />
+  <arg name="wait_for_processed_frame" default="false" />
+  <arg name="processed_frame_topic" default="/phd_filter/processed_frame" />
+  <arg name="processed_frame_timeout_sec" default="2.0" />
+  <!-- Measurement source mode: gt (legacy) or det_frontend (split frontend/back-end). -->
+  <arg name="measurement_source" default="gt" />
+  <arg name="det_file" default="$(arg seq)/det/det.txt" />
+  <arg name="frontend_det_conf_min" default="0.5" />
+  <arg name="frontend_bbox_jitter_px" default="1.5" />
+  <arg name="frontend_miss_rate_scale" default="1.0" />
+  <arg name="frontend_use_sensor_params" default="true" />
+
+  <!-- VLM-based switching (remote API) -->
+  <arg name="vlm_enabled" default="false" />
+  <arg name="vlm_start_frame" default="$(arg frame_start)" />
+  <arg name="vlm_frame_stride" default="10" />
+  <arg name="vlm_min_hold_frames" default="$(arg vlm_frame_stride)" />
+  <arg name="vlm_confidence_threshold" default="0.0" />
+  <arg name="vlm_single_shot" default="false" />
+  <arg name="vlm_reapply_when_same" default="false" />
+  <arg name="vlm_freeze_after_first_cycle" default="false" />
+  <arg name="vlm_image_wait_sec" default="0.5" />
+  <!-- VLM initial model should match the launch default model unless explicitly overridden. -->
+  <arg name="vlm_initial_model_id" default="$(arg default_motion_model_id)" />
+  <arg name="vlm_api_base" default="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+  <arg name="vlm_model" default="qwen3.8-flash" />
+  <arg name="vlm_fallback_models" default="" />
+  <arg name="vlm_api_key_env" default="DASHSCOPE_API_KEY" />
+  <arg name="vlm_log_csv" default="$(arg sphd_root)/runs/vlm_switch_log.csv" />
+  <arg name="vlm_dry_run" default="false" />
+  <arg name="vlm_gate_enabled" default="false" />
+  <arg name="vlm_gate_timeout_sec" default="30.0" />
+
+  <!-- 1. 先加载参数到参数服务器 -->
+  <rosparam ns="phd_filter">
+    initialize_map: false
+    max_value: 0.05
+    map_frame: "map"
+    # Balanced birth settings: small uniform birth plus modest measurement births.
+    num_particles_birth: 50
+    num_particles_birth_per_measurement: 10
+    frac_birth_measurement: 0.3
+    resample_method: 2          # low-variance resampler
+    resample_every_n: 1
+    num_particles_max: 12000
+    motion:
+      dt: 0.033
+      # Default motion model before VLM selection: 0=static, 1=GRW, 2=const-vel
+      motion_models: {person: 1}
+  </rosparam>
+  <!-- Keep default motion model configurable from launch args. -->
+  <param name="phd_filter/motion/motion_models/person" value="$(arg default_motion_model_id)" />
+  <!-- Override dt via arg (useful when downsampling frames with stride). -->
+  <param name="phd_filter/motion/dt" value="$(arg dt)" />
+  <!-- Load map metric settings (width/height/origin and publisher map size) from YAML. -->
+  <rosparam file="$(arg map_metric_file)" ns="phd_filter" command="load" />
+  <rosparam file="$(find phd_sensor)/config/range_bearing_sensor_mot17.yaml" ns="phd_filter/sensor" command="load" />
+  <rosparam file="$(find phd_filter)/config/const_vel_motion_model_mot17.yaml" ns="phd_filter/motion/person" command="load" />
+  <!-- Keep motion-model birth/survival bounds aligned with the selected map metric. -->
+  <rosparam file="$(arg map_metric_file)" ns="phd_filter/motion/person" command="load" />
+
+  <!-- 2. 然后启动节点 -->
+  <node name="phd_filter" pkg="phd_filter" type="phd_filter_range_bearing_node" output="screen">
+    <param name="num_targets" value="$(arg num_targets)" />
+    <param name="grid_res" value="$(arg grid_res)" />
+    <param name="map_frame" value="map" />
+    <param name="ospa_filename" value="$(arg ospa_filename)" />
+    <param name="ospa_peak_threshold" type="double" value="$(arg ospa_peak_threshold)" />
+    <param name="rng_seed" value="$(arg rng_seed)" />
+    <param name="timing_filename" value="$(arg timing_filename)" />
+    <!-- Deterministic mode: no predict timer ticks before first measurement update. -->
+    <param name="defer_predict_until_first_measurement" value="$(arg defer_predict_until_first_measurement)" />
+    <!-- Strong deterministic mode: run predict steps inside measurement callback. -->
+    <param name="measurement_driven_predict" value="$(arg measurement_driven_predict)" />
+    <!-- Use nominal per-frame dt to avoid wall-time jitter affecting predict step counts. -->
+    <param name="measurement_dt" value="$(arg measurement_dt)" />
+    <param name="measurement_predict_max_steps" value="$(arg measurement_predict_max_steps)" />
+    <param name="rebuild_predictor_on_first_measurement" value="$(arg rebuild_predictor_on_first_measurement)" />
+    <!-- Internal, frame-based motion switching (deterministic offline experiments). -->
+    <param name="internal_switch/enabled" value="$(arg internal_switch_enabled)" />
+    <param name="internal_switch/type" value="person" />
+    <param name="internal_switch/log_csv" value="$(arg internal_switch_log_csv)" />
+  </node>
+
+  <node name="mot17_publisher" pkg="mot17_tools" type="mot17_publisher.py" output="screen" required="true">
+    <rosparam file="$(arg map_metric_file)" command="load" />
+    <param name="seq_path" value="$(arg seq)" />
+    <param name="frame_start" value="$(arg frame_start)" />
+    <param name="frame_end" value="$(arg frame_end)" />
+    <param name="map_frame" value="map" />
+    <param name="rate" value="$(arg publisher_rate)" />
+    <param name="loop" value="$(arg loop)" />
+    <param name="wait_for_subscribers" value="true" />
+    <param name="wait_timeout_sec" value="30.0" />
+    <param name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <param name="publish_measurements" value="$(eval arg('measurement_source') == 'gt')" />
+    <param name="publish_image" value="$(arg publish_image)" />
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="sync_image_to_processed_frame" value="$(arg sync_image_to_processed_frame)" />
+    <param name="wait_for_processed_frame" value="$(arg wait_for_processed_frame)" />
+    <param name="processed_frame_topic" value="$(arg processed_frame_topic)" />
+    <param name="processed_frame_timeout_sec" value="$(arg processed_frame_timeout_sec)" />
+    <param name="wait_for_vlm_decision" value="$(arg vlm_gate_enabled)" />
+    <param name="vlm_decision_topic" value="/vlm/decision" />
+    <param name="vlm_wait_for_frame" value="$(arg vlm_start_frame)" />
+    <param name="vlm_wait_timeout_sec" value="$(arg vlm_gate_timeout_sec)" />
+  </node>
+
+  <group if="$(eval arg('measurement_source') == 'det_frontend')">
+    <node name="mot17_detection_frontend" pkg="mot17_tools" type="mot17_detection_frontend.py" output="screen">
+      <rosparam file="$(arg map_metric_file)" command="load" />
+      <param name="seq_path" value="$(arg seq)" />
+      <param name="frame_start" value="$(arg frame_start)" />
+      <param name="frame_end" value="$(arg frame_end)" />
+      <param name="map_frame" value="map" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="det_file" value="$(arg det_file)" />
+      <param name="det_conf_min" value="$(arg frontend_det_conf_min)" />
+      <param name="bbox_jitter_px" value="$(arg frontend_bbox_jitter_px)" />
+      <param name="miss_rate_scale" value="$(arg frontend_miss_rate_scale)" />
+      <param name="use_sensor_params" value="$(arg frontend_use_sensor_params)" />
+      <param name="sensor_param_ns" value="/phd_filter/sensor" />
+      <param name="wait_for_subscribers" value="true" />
+      <param name="wait_timeout_sec" value="30.0" />
+    </node>
+  </group>
+
+  <group if="$(arg vlm_enabled)">
+    <node name="vlm_motion_model_selector" pkg="mot17_tools" type="vlm_motion_model_selector.py" output="screen">
+      <param name="type" value="person" />
+      <param name="start_frame" value="$(arg vlm_start_frame)" />
+      <param name="frame_stride" value="$(arg vlm_frame_stride)" />
+      <param name="min_hold_frames" value="$(arg vlm_min_hold_frames)" />
+      <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+      <param name="single_shot" value="$(arg vlm_single_shot)" />
+      <param name="reapply_when_same" value="$(arg vlm_reapply_when_same)" />
+      <param name="freeze_after_first_cycle" value="$(arg vlm_freeze_after_first_cycle)" />
+      <param name="image_wait_sec" value="$(arg vlm_image_wait_sec)" />
+      <param name="initial_model_id" value="$(arg vlm_initial_model_id)" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="image_topic" value="$(arg image_topic)" />
+      <param name="service" value="/phd_filter/set_motion_model" />
+      <param name="api_base" value="$(arg vlm_api_base)" />
+      <param name="model" value="$(arg vlm_model)" />
+      <param name="fallback_models" value="$(arg vlm_fallback_models)" />
+      <param name="api_key_env" value="$(arg vlm_api_key_env)" />
+      <param name="log_csv" value="$(arg vlm_log_csv)" />
+      <param name="dry_run" value="$(arg vlm_dry_run)" />
+    </node>
+  </group>
+
+  <group if="$(arg use_map_server)">
+    <node name="map_server" pkg="map_server" type="map_server" output="screen" args="$(arg map_yaml)" />
+  </group>
+
+  <group if="$(arg rviz)">
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" />
+  </group>
+</launch>

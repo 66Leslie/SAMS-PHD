@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>maps</name>
+  <version>0.1.0</version>
+  <description>Empty occupancy grids used by the SAMS-PHD experiments.</description>
+  <maintainer email="jun.chen@nnu.edu.cn">SAMS-PHD Authors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+</package>

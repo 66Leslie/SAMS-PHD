@@ -1,0 +1,233 @@
+schema_version: 3
+paper_title: "SAMS-PHD: Scene-Aware Multi-Mode Semantic PHD Filtering for Multi-Target Tracking"
+repository_url: "https://github.com/66Leslie/SAMS-PHD"
+
+coordinate_frame:
+  name: "normalized 2-D tracking plane"
+  projection: "isotropic linear pixel-to-meter scaling preserving image aspect ratio"
+  nominal_width_m: 40.0
+  note: "All reported meter values denote nominal map-coordinate units; relative percentage reductions are scale-invariant."
+
+metric:
+  name: OSPA
+  order: 1
+  cutoff_m: 10
+  decomposition: "exact_additive_loc_plus_card"
+  direction: lower_is_better
+
+filter_protocol:
+  birth_rate_b: 0.01
+  static_birth_rate_b0: 0.0
+  anchor_blend_alpha: 0.35
+  confidence_gate_kappa_min: 0.30
+  simplex_floor_eps_rho: 0.001
+  transition_bounds: [0.005, 0.995]
+  replay_alignment: "arrival_frame_aligned"
+
+vlm:
+  model: qwen3.8-flash
+  temperature: 0.0
+  enable_thinking: false
+  api_key_env: DASHSCOPE_API_KEY
+  total_live_calls: 184
+  json_valid_calls: 184
+  schema_accepted_calls: 178
+  schema_fallback_calls: 6
+  kappa_min_discards: 1
+  default_live_prompt: experiments/prompts/scene_only_mode_descriptor_v1.txt
+  full_param_ablation_prompt: experiments/prompts/scene_only_paramgen_v1.txt
+  sample_logs:
+    cat1_mot17_2calls: experiments/vlm_logs_sample/cat1_mot17_qwen38_flash
+    cat2_hyang_4calls: experiments/vlm_logs_sample/cat2_hyang_qwen38_flash
+    cat3_nexus_car_15calls: experiments/vlm_logs_sample/cat3_nexus_car_qwen38_flash
+    nexus_default_19calls: experiments/vlm_logs_sample/nexus_default_qwen38_flash
+    deathcircle_default_24calls: experiments/vlm_logs_sample/deathcircle_default_qwen38_flash
+    table2_fullparam_6calls: experiments/vlm_logs_sample/table2_fullparam_qwen38_flash
+    table7_8families_18calls: experiments/vlm_logs_sample/table7_qwen38_flash_8families/all_vlm_priors.json
+    ultra_sparse_8clips_16calls: experiments/vlm_logs_sample/ultra_sparse_8clips_qwen38_flash/all_vlm_priors.json
+    live_stability_80calls: experiments/vlm_logs_sample/live_stability_qwen38_flash
+  results_summary: experiments/results_summary/summary_all_tables_qwen38_flash.json
+
+default_live_prompt: experiments/prompts/scene_only_mode_descriptor_v1.txt
+comparison_mode: arrival_frame_aligned_replay
+
+tables:
+  - id: Table-II
+    title: "Component Ablations and Per-Class OSPA Decomposition on SDD nexus and deathCircle (qwen3.8-flash, b=0.01, b_0=0)"
+    runners:
+      - tools/run_taes_revision_suite.py --suite w1_w2
+      - tools/run_b0_diagnostics.py
+  - id: Table-III
+    title: "Five-Seed Particle-Filter Variability Under the Standard Protocol (seeds 0-4, arrival-frame-aligned replay)"
+    runners:
+      - tools/run_taes_revision_suite.py --suite w3a_seeds
+  - id: Table-IV
+    title: "Unified qwen3.8-flash Query Frequency Audit (104 task calls) and 80-Call Repeated-Query Stability (184 total live calls)"
+    runners:
+      - tools/eval_vlm_stability.py --model qwen3.8-flash
+      - tools/summarize_vlm_queries.py
+  - id: Table-V
+    title: "Matched Parameter-Perturbation Check on SDD nexus (qwen3.8-flash, arrival-frame-aligned replay)"
+    runners:
+      - tools/run_taes_revision_suite.py --suite w4a_table4
+  - id: Table-VI
+    title: "Four-Level p_d Sensitivity Sweep on Simulated SDD Detections (nexus and deathCircle, Frames 2-1050)"
+    runners:
+      - tools/run_table6_det_aligned.py --det-prob 0.70
+      - tools/run_table6_det_aligned.py --det-prob 0.81
+      - tools/run_table6_det_aligned.py --det-prob 0.90
+      - tools/run_table6_det_aligned.py
+  - id: Table-VII
+    title: "Unified Cross-Scene Generalization Across All Eight SDD Scene Families (qwen3.8-flash, 100% Frame-1 Bootstrap)"
+    runners:
+      - tools/run_table7_qwen38_flash.py --stage fixed
+      - tools/run_table7_qwen38_flash.py --stage uniform
+      - tools/run_table7_qwen38_flash.py --stage sams --vlm-priors-json experiments/vlm_logs_sample/table7_qwen38_flash_8families/all_vlm_priors.json
+      - tools/run_table7_qwen38_flash.py --stage summary
+  - id: Table-VIII
+    title: "End-to-End Serial Runtime and Resource Profiling (300f core profiling + full 1050f qwen3.8-flash VLM amortization)"
+    runners:
+      - tools/profile_runtime.py
+
+figures:
+  - id: Fig-3
+    title: "Category I (MOT17-04 controlled & Faster R-CNN) and Category II (SDD hyang) OSPA trajectories"
+    script: tools/plot_figs34_qwen38.py
+  - id: Fig-4
+    title: "Category III SDD nexus car-only diagnostic and three-class car-only VLM adaptation"
+    script: tools/plot_figs34_qwen38.py
+  - id: Fig-5
+    title: "Exact additive OSPA = Localization + Cardinality decomposition (5-seed nexus & per-class breakdown)"
+    script: tools/plot_ospa_decomposition.py
+  - id: Fig-6
+    title: "Per-class normalized mode entropy and entropy-change trigger timeline on SDD nexus"
+    script: tools/plot_entropy_timeline.py
+  - id: Fig-8
+    title: "Guardrail ablation (G1), bad-initialization recovery (G2), and synthetic three-phase regime switch (S1)"
+    scripts:
+      - tools/run_real_nexus_fault_and_recovery.py
+      - tools/generate_synthetic_regime_switch_seq.py
+      - tools/run_synthetic_sensitivity.py
+      - tools/plot_synthetic_sensitivity.py
+  - id: Fig-9
+    title: "Simulated SDD detection OSPA trajectories on nexus (p_d=0.81, unclipped [0, 10] m)"
+    script: tools/plot_fig9_det_threeway.py
+
+verification:
+  script: tools/verify_paper_numbers.py
+  scope: "Audits 184-call qwen3.8-flash ledger, Tables II-VIII summary JSON, paper_manifest.yaml, and README.md alignment"
+
+experiments:
+  - id: cat1-controlled
+    order: 1
+    paper_section: "Category I: Single-Class Prior Correction / Controlled measurements"
+    question: Q1
+    dataset: data/MOT17/train/MOT17-04-FRCNN
+    measurement: controlled_annotation_derived
+    entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/mot17_demo.launch
+    conditions: [baseline, live]
+
+  - id: cat1-detector
+    order: 2
+    paper_section: "Category I: Single-Class Prior Correction / Public Faster R-CNN detections"
+    question: Q4
+    dataset: data/MOT17/train/MOT17-04-FRCNN
+    measurement: detector_derived
+    entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/mot17_demo.launch
+    conditions: [baseline, live]
+
+  - id: cat2-two-class
+    order: 3
+    paper_section: "Category II: Two-Class Motion-Prior Conditioning"
+    question: Q1
+    dataset: data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker
+    measurement: controlled_annotation_derived
+    entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_multiclass_ped_biker.launch
+    conditions: [baseline, live]
+
+  - id: cat3-car-only
+    order: 4
+    paper_section: "Category III / Car-Only Diagnostic"
+    questions: [Q1, Q2, Q5]
+    dataset: data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+    measurement: controlled_annotation_derived
+    entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_nexus_car_only_multimode.launch
+    conditions: [baseline, uniform, live]
+
+  - id: cat3-car-only-adaptation
+    order: 5
+    paper_section: "Category III / Full Three-Class Scene / Car-only VLM adaptation"
+    questions: [Q1, Q2]
+    dataset: data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+    measurement: controlled_annotation_derived
+    entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_nexus_multiclass_car_vlm.launch
+    conditions: [baseline, live]
+
+  - id: cat3-all-class
+    order: 6
+    paper_section: "Category III / Table II Unified Ablations & Arrival-Frame-Aligned Replay (nexus & deathCircle)"
+    questions: [Q1, Q2, Q5]
+    dataset: data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+    measurement: controlled_annotation_derived
+    live_entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_nexus_multiclass_all_vlm.launch
+    replay_entrypoint: LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_nexus_multiclass_all_vlm.launch
+    runner: tools/run_taes_revision_suite.py
+    conditions: [live, replay]
+
+  - id: multiseed-variability
+    order: 7
+    paper_section: "Table III / Five-Seed Particle-Filter Variability (seeds 0-4)"
+    questions: [Q1, Q2]
+    datasets:
+      - data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+      - data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450
+    runner: tools/run_taes_revision_suite.py
+
+  - id: vlm-audit-stability
+    order: 8
+    paper_section: "Table IV / Unified qwen3.8-flash Query Rate Audit (104 task calls) & 80-Call Stability (184 total)"
+    question: Q5
+    runners:
+      - tools/eval_vlm_stability.py
+      - tools/summarize_vlm_queries.py
+
+  - id: guardrails-and-synthetic
+    order: 9
+    paper_section: "Fig. 8 / Guardrail Ablation (G1), Bad-Init Recovery (G2), & Synthetic Regime Switch (S1)"
+    questions: [Q2, Q3]
+    runners:
+      - tools/run_real_nexus_fault_and_recovery.py
+      - tools/generate_synthetic_regime_switch_seq.py
+      - tools/run_synthetic_sensitivity.py
+
+  - id: matched-perturbations
+    order: 10
+    paper_section: "Table V / Matched Parameter-Perturbation Check on SDD nexus"
+    question: Q4
+    dataset: data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+    runner: tools/run_taes_revision_suite.py
+
+  - id: detector-pd-sweep
+    order: 11
+    paper_section: "Table VI & Fig. 9 / Four-Level p_d Sweep on Simulated SDD Detections"
+    question: Q4
+    datasets:
+      - data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050
+      - data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-car-f12450
+    runners:
+      - tools/run_table6_det_aligned.py
+      - LLM_PHDmix/ros_ws/src/mot17_tools/scripts/bytetrack_ospa_eval.py
+      - LLM_PHDmix/ros_ws/src/mot17_tools/scripts/ocsort_ospa_eval.py
+
+  - id: cross-scene-8families
+    order: 12
+    paper_section: "Table VII / Unified Cross-Scene Generalization Across All 8 SDD Scene Families (qwen3.8-flash)"
+    question: Q3
+    dataset_scope: "8 SDD scene families (deathCircle, nexus, gates, little, hyang, quad, bookstore, coupa)"
+    runner: tools/run_table7_qwen38_flash.py
+
+  - id: runtime-profiling
+    order: 13
+    paper_section: "Table VIII / End-to-End Serial Runtime and Resource Profiling"
+    question: Q5
+    runner: tools/profile_runtime.py

@@ -1,0 +1,252 @@
+<launch>
+  <arg name="sphd_root" default="$(env HOME)/project/SPHD" />
+
+  <arg name="seq" default="$(arg sphd_root)/data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050" />
+  <arg name="frame_start" default="1" />
+  <arg name="frame_end" default="-1" />
+  <arg name="map_width" default="40.0" />
+  <arg name="map_height" default="60.33519553072626" />
+  <arg name="grid_res" default="0.2" />
+  <arg name="num_targets" default="1.0" />
+  <arg name="dt" default="0.0333333333" />
+  <arg name="publisher_rate" default="10.0" />
+  <arg name="post_run_sleep_sec" default="10.0" />
+  <arg name="defer_predict_until_first_measurement" default="true" />
+  <arg name="measurement_driven_predict" default="true" />
+  <arg name="measurement_dt" default="$(arg dt)" />
+  <arg name="measurement_predict_max_steps" default="4" />
+  <arg name="rebuild_predictor_on_first_measurement" default="true" />
+  <arg name="loop" default="false" />
+  <arg name="publish_image" default="false" />
+  <arg name="image_topic" default="/mot17/image/compressed" />
+  <arg name="map_yaml" default="$(arg seq)/auto_map/empty_200x302.yaml" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/debug/ospa_nexus_car_only.txt" />
+  <arg name="ospa_peak_threshold" default="0.00001" />
+  <arg name="rng_seed" default="0" />
+  <arg name="timing_filename" default="" />
+
+  <arg name="sensor_config_file" default="$(find phd_sensor)/config/range_bearing_sensor_sdd_car.yaml" />
+  <arg name="car_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_car_tight.yaml" />
+  <arg name="car_mode0_config_file" default="$(find phd_filter)/config/static_motion_model.yaml" />
+  <arg name="car_mode2_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_car_tight.yaml" />
+  <arg name="car_default_model_id" default="2" />
+
+  <arg name="car_multimode_enabled" default="false" />
+  <arg name="car_mode_priors" default="[0.5, 0.5]" />
+  <arg name="car_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+
+  <arg name="car_vlm_hard_switch_enabled" default="false" />
+  <arg name="car_vlm_guidance_enabled" default="false" />
+  <arg name="car_vlm_start_frame" default="1" />
+  <arg name="car_vlm_frame_stride" default="150" />
+  <arg name="car_vlm_min_hold_frames" default="120" />
+  <arg name="car_vlm_confidence_threshold" default="0.3" />
+  <arg name="car_vlm_freeze_after_first_cycle" default="false" />
+  <arg name="car_vlm_model" default="qwen3.8-flash" />
+  <arg name="car_vlm_api_base" default="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+  <arg name="car_vlm_api_key_env" default="DASHSCOPE_API_KEY" />
+  <arg name="car_vlm_timeout_sec" default="35.0" />
+  <arg name="car_vlm_instruction_file" default="$(arg sphd_root)/experiments/prompts/scene_only_mode_descriptor_v1.txt" />
+  <arg name="car_vlm_log_csv" default="$(arg sphd_root)/runs/debug/vlm_car_model_switch.csv" />
+  <arg name="car_vlm_mode_log_csv" default="$(arg sphd_root)/runs/debug/vlm_car_mode_transition.csv" />
+  <arg name="car_vlm_allowed_model_ids" default="0,2" />
+  <arg name="car_vlm_guided_stay_prob_min" default="0.90" />
+  <arg name="car_vlm_descriptor_prior_gamma_base" default="1.0" />
+  <arg name="car_vlm_descriptor_prior_gamma_scale" default="2.0" />
+  <arg name="car_vlm_baseline_anchor_alpha" default="0.35" />
+  <arg name="car_vlm_trigger_topic" default="/vlm/trigger" />
+  <arg name="car_entropy_feedback_enabled" default="false" />
+  <arg name="car_entropy_log_csv" default="$(arg sphd_root)/runs/debug/vlm_car_entropy_monitor.csv" />
+  <arg name="car_entropy_min_particles" default="10" />
+  <arg name="car_entropy_min_total_weight" default="0.1" />
+  <arg name="car_entropy_bootstrap_frame" default="$(arg car_vlm_start_frame)" />
+  <arg name="car_entropy_cooldown_frames" default="120" />
+  <arg name="car_entropy_max_silence_frames" default="450" />
+  <arg name="car_entropy_rise_threshold" default="0.15" />
+  <arg name="car_entropy_fall_threshold" default="0.25" />
+  <arg name="car_entropy_enable_fall_trigger" default="false" />
+  <arg name="car_entropy_min_trigger_entropy" default="0.35" />
+
+  <rosparam ns="phd_filter">
+    initialize_map: false
+    max_value: 0.05
+    map_frame: "map"
+    origin_x: "$(eval -1.0*arg('map_width')/2.0)"
+    origin_y: "$(eval -1.0*arg('map_height')/2.0)"
+    num_particles_birth: 50
+    num_particles_birth_per_measurement: 10
+    frac_birth_measurement: 0.3
+    resample_method: 2
+    resample_every_n: 1
+    num_particles_max: 12000
+    motion:
+      dt: 0.0333333333
+      motion_models: {car: 2}
+  </rosparam>
+  <param name="phd_filter/motion/motion_models/car" value="$(arg car_default_model_id)" />
+  <param name="phd_filter/motion/dt" value="$(arg dt)" />
+
+  <group if="$(arg car_multimode_enabled)">
+    <rosparam ns="phd_filter/motion/multimode" subst_value="true">
+      car:
+        enabled: true
+        model_ids: [0, 2]
+        mode_priors: $(arg car_mode_priors)
+        transition_matrix: $(arg car_transition_matrix)
+    </rosparam>
+  </group>
+
+  <rosparam file="$(arg sensor_config_file)" ns="phd_filter/sensor" command="load" />
+  <rosparam file="$(arg car_motion_config_file)" ns="phd_filter/motion/car" command="load" />
+  <param name="phd_filter/motion/car/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/car/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/car/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/car/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/car/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <group if="$(arg car_multimode_enabled)">
+    <rosparam file="$(arg car_mode0_config_file)" ns="phd_filter/motion/car/mode_0" command="load" />
+    <rosparam file="$(arg car_mode2_config_file)" ns="phd_filter/motion/car/mode_2" command="load" />
+    <param name="phd_filter/motion/car/mode_0/dt" value="$(arg dt)" />
+    <param name="phd_filter/motion/car/mode_0/width" value="$(arg map_width)" />
+    <param name="phd_filter/motion/car/mode_0/height" value="$(arg map_height)" />
+    <param name="phd_filter/motion/car/mode_0/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+    <param name="phd_filter/motion/car/mode_0/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+    <param name="phd_filter/motion/car/mode_2/dt" value="$(arg dt)" />
+    <param name="phd_filter/motion/car/mode_2/width" value="$(arg map_width)" />
+    <param name="phd_filter/motion/car/mode_2/height" value="$(arg map_height)" />
+    <param name="phd_filter/motion/car/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+    <param name="phd_filter/motion/car/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  </group>
+
+  <node name="phd_filter" pkg="phd_filter" type="phd_filter_range_bearing_node" output="screen">
+    <param name="num_targets" value="$(arg num_targets)" />
+    <param name="width" value="$(arg map_width)" />
+    <param name="height" value="$(arg map_height)" />
+    <param name="grid_res" value="$(arg grid_res)" />
+    <param name="origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+    <param name="origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+    <param name="map_frame" value="map" />
+    <param name="ospa_filename" value="$(arg ospa_filename)" />
+    <param name="ospa_peak_threshold" type="double" value="$(arg ospa_peak_threshold)" />
+    <param name="rng_seed" value="$(arg rng_seed)" />
+    <param name="timing_filename" value="$(arg timing_filename)" />
+    <param name="defer_predict_until_first_measurement" value="$(arg defer_predict_until_first_measurement)" />
+    <param name="measurement_driven_predict" value="$(arg measurement_driven_predict)" />
+    <param name="measurement_dt" value="$(arg measurement_dt)" />
+    <param name="measurement_predict_max_steps" value="$(arg measurement_predict_max_steps)" />
+    <param name="rebuild_predictor_on_first_measurement" value="$(arg rebuild_predictor_on_first_measurement)" />
+    <param name="internal_switch/enabled" value="false" />
+  </node>
+
+  <node name="mot17_publisher_multiclass" pkg="mot17_tools" type="mot17_publisher_multiclass.py" output="screen" required="true">
+    <param name="seq_path" value="$(arg seq)" />
+    <param name="frame_start" value="$(arg frame_start)" />
+    <param name="frame_end" value="$(arg frame_end)" />
+    <param name="map_width" value="$(arg map_width)" />
+    <param name="map_height" value="$(arg map_height)" />
+    <param name="map_frame" value="map" />
+    <param name="rate" value="$(arg publisher_rate)" />
+    <param name="loop" value="$(arg loop)" />
+    <param name="wait_for_subscribers" value="true" />
+    <param name="wait_timeout_sec" value="30.0" />
+    <param name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <param name="publish_image" value="$(arg publish_image)" />
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="default_type" value="person" />
+    <rosparam param="class_id_to_type">{'1': 'person', '2': 'biker', '3': 'car'}</rosparam>
+    <param name="allowed_types" value="car" />
+    <param name="wait_for_vlm_decision" value="$(eval arg('car_vlm_hard_switch_enabled') or arg('car_vlm_guidance_enabled'))" />
+    <param name="vlm_decision_topic" value="/vlm/decision" />
+    <param name="vlm_wait_for_frame" value="$(arg car_vlm_start_frame)" />
+    <param name="vlm_wait_timeout_sec" value="90.0" />
+    <param name="vlm_required_types" value="car" />
+  </node>
+
+  <group if="$(arg car_vlm_hard_switch_enabled)">
+    <node name="vlm_motion_model_selector_car" pkg="mot17_tools" type="vlm_motion_model_selector.py" output="screen">
+      <param name="type" value="car" />
+      <param name="start_frame" value="$(arg car_vlm_start_frame)" />
+      <param name="frame_stride" value="$(arg car_vlm_frame_stride)" />
+      <param name="min_hold_frames" value="$(arg car_vlm_min_hold_frames)" />
+      <param name="confidence_threshold" value="$(arg car_vlm_confidence_threshold)" />
+      <param name="single_shot" value="false" />
+      <param name="reapply_when_same" value="false" />
+      <param name="freeze_after_first_cycle" value="$(arg car_vlm_freeze_after_first_cycle)" />
+      <param name="image_wait_sec" value="1.0" />
+      <param name="initial_model_id" value="$(arg car_default_model_id)" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="image_topic" value="$(arg image_topic)" />
+      <param name="service" value="/phd_filter/set_motion_model" />
+      <param name="api_base" value="$(arg car_vlm_api_base)" />
+      <param name="model" value="$(arg car_vlm_model)" />
+      <param name="api_key_env" value="$(arg car_vlm_api_key_env)" />
+      <param name="timeout_sec" value="$(arg car_vlm_timeout_sec)" />
+      <param name="log_csv" value="$(arg car_vlm_log_csv)" />
+      <param name="instruction_file" value="$(arg car_vlm_instruction_file)" />
+    </node>
+  </group>
+
+  <group if="$(arg car_vlm_guidance_enabled)">
+    <node name="vlm_motion_model_selector_car" pkg="mot17_tools" type="vlm_motion_model_selector.py" output="screen">
+      <param name="type" value="car" />
+      <param name="start_frame" value="$(arg car_vlm_start_frame)" />
+      <param name="frame_stride" value="$(arg car_vlm_frame_stride)" />
+      <param name="min_hold_frames" value="$(arg car_vlm_min_hold_frames)" />
+      <param name="confidence_threshold" value="$(arg car_vlm_confidence_threshold)" />
+      <param name="single_shot" value="false" />
+      <param name="reapply_when_same" value="false" />
+      <param name="freeze_after_first_cycle" value="$(arg car_vlm_freeze_after_first_cycle)" />
+      <param name="image_wait_sec" value="1.0" />
+      <param name="initial_model_id" value="$(arg car_default_model_id)" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="image_topic" value="$(arg image_topic)" />
+      <param name="service" value="/phd_filter/set_motion_model" />
+      <param name="api_base" value="$(arg car_vlm_api_base)" />
+      <param name="model" value="$(arg car_vlm_model)" />
+      <param name="api_key_env" value="$(arg car_vlm_api_key_env)" />
+      <param name="timeout_sec" value="$(arg car_vlm_timeout_sec)" />
+      <param name="log_csv" value="$(arg car_vlm_log_csv)" />
+      <param name="dry_run" value="true" />
+      <param name="response_mode" value="mode_descriptor" />
+      <param name="allowed_model_ids" value="$(arg car_vlm_allowed_model_ids)" />
+      <param name="external_trigger_enabled" value="$(arg car_entropy_feedback_enabled)" />
+      <param name="trigger_topic" value="$(arg car_vlm_trigger_topic)" />
+      <param name="instruction_file" value="$(arg car_vlm_instruction_file)" />
+    </node>
+    <node name="vlm_mode_transition_adapter_car" pkg="mot17_tools" type="vlm_mode_transition_adapter.py" output="screen">
+      <param name="type" value="car" />
+      <param name="mode_ids" value="$(arg car_vlm_allowed_model_ids)" />
+      <param name="decision_topic" value="/vlm/decision" />
+      <param name="service" value="/phd_filter/set_mode_transition" />
+      <param name="confidence_threshold" value="$(arg car_vlm_confidence_threshold)" />
+      <param name="guided_stay_prob_min" value="$(arg car_vlm_guided_stay_prob_min)" />
+      <param name="descriptor_prior_gamma_base" value="$(arg car_vlm_descriptor_prior_gamma_base)" />
+      <param name="descriptor_prior_gamma_scale" value="$(arg car_vlm_descriptor_prior_gamma_scale)" />
+      <param name="baseline_anchor_alpha" value="$(arg car_vlm_baseline_anchor_alpha)" />
+      <param name="log_csv" value="$(arg car_vlm_mode_log_csv)" />
+    </node>
+    <group if="$(arg car_entropy_feedback_enabled)">
+      <node name="mode_entropy_monitor_car" pkg="mot17_tools" type="mode_entropy_monitor.py" output="screen">
+        <param name="type" value="car" />
+        <param name="mode_ids" value="$(arg car_vlm_allowed_model_ids)" />
+        <param name="phd_topic" value="/phd" />
+        <param name="frame_topic" value="/mot17/frame" />
+        <param name="decision_topic" value="/vlm/decision" />
+        <param name="trigger_topic" value="$(arg car_vlm_trigger_topic)" />
+        <param name="min_particles" value="$(arg car_entropy_min_particles)" />
+        <param name="min_total_weight" value="$(arg car_entropy_min_total_weight)" />
+        <param name="bootstrap_frame" value="$(arg car_entropy_bootstrap_frame)" />
+        <param name="cooldown_frames" value="$(arg car_entropy_cooldown_frames)" />
+        <param name="max_silence_frames" value="$(arg car_entropy_max_silence_frames)" />
+        <param name="entropy_rise_threshold" value="$(arg car_entropy_rise_threshold)" />
+        <param name="entropy_fall_threshold" value="$(arg car_entropy_fall_threshold)" />
+        <param name="enable_fall_trigger" value="$(arg car_entropy_enable_fall_trigger)" />
+        <param name="min_trigger_entropy" value="$(arg car_entropy_min_trigger_entropy)" />
+        <param name="log_csv" value="$(arg car_entropy_log_csv)" />
+      </node>
+    </group>
+  </group>
+
+  <node name="map_server" pkg="map_server" type="map_server" output="screen" args="$(arg map_yaml)" />
+</launch>

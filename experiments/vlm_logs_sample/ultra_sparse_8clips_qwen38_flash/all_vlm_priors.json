@@ -1,0 +1,750 @@
+[
+  {
+    "scene": "deathCircle",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-f11491",
+    "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-f11491/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 1931.56,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a mix of pedestrians walking in straight lines and others maneuvering or standing near the intersection.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows a mix of pedestrians walking in straight lines and others maneuvering or standing near the intersection."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "deathCircle",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-f11491",
+    "image": "data/SDD_MOT/train/SDD-35s-deathCircle-video1-ped-biker-f11491/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2450.34,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows cyclists moving in straight lines along road segments and others maneuvering around the central roundabout.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows cyclists moving in straight lines along road segments and others maneuvering around the central roundabout."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "nexus",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-nexus-video1-ped-biker-f11631",
+    "image": "data/SDD_MOT/train/SDD-35s-nexus-video1-ped-biker-f11631/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2675.8,
+    "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"Visible pedestrians exhibit both straight walking paths and slight directional changes or stops.\"\n}",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "Visible pedestrians exhibit both straight walking paths and slight directional changes or stops."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "nexus",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-nexus-video1-ped-biker-f11631",
+    "image": "data/SDD_MOT/train/SDD-35s-nexus-video1-ped-biker-f11631/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2107.54,
+    "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple cyclists on a straight path with no visible obstacles or turns, supporting constant velocity motion while allowing for minor irregularities.\"\n}",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows multiple cyclists on a straight path with no visible obstacles or turns, supporting constant velocity motion while allowing for minor irregularities."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "hyang",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-hyang-video0-ped-biker-f5322",
+    "image": "data/SDD_MOT/train/SDD-35s-hyang-video0-ped-biker-f5322/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2254.28,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows pedestrians walking along straight paths and others standing or maneuvering in open areas, supporting both constant velocity and irregular motion models.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows pedestrians walking along straight paths and others standing or maneuvering in open areas, supporting both constant velocity and irregular motion models."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "hyang",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-hyang-video0-ped-biker-f5322",
+    "image": "data/SDD_MOT/train/SDD-35s-hyang-video0-ped-biker-f5322/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 1916.78,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows cyclists moving along straight paths and turning at intersections, supporting both constant velocity and maneuvering motion models.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows cyclists moving along straight paths and turning at intersections, supporting both constant velocity and maneuvering motion models."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "bookstore",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-bookstore-video2-ped-biker-f811",
+    "image": "data/SDD_MOT/train/SDD-35s-bookstore-video2-ped-biker-f811/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2545.45,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a pedestrian plaza with scattered individuals, some appearing to walk in straight paths while others are clustered or maneuvering around obstacles.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows a pedestrian plaza with scattered individuals, some appearing to walk in straight paths while others are clustered or maneuvering around obstacles."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "bookstore",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-bookstore-video2-ped-biker-f811",
+    "image": "data/SDD_MOT/train/SDD-35s-bookstore-video2-ped-biker-f811/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2353.7,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a static overhead view of a campus with scattered individuals and bicycles, providing no motion vectors or trajectory history to exclude either constant velocity or maneuvering modes.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows a static overhead view of a campus with scattered individuals and bicycles, providing no motion vectors or trajectory history to exclude either constant velocity or maneuvering modes."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "coupa",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-coupa-video1-ped-biker-f1672",
+    "image": "data/SDD_MOT/train/SDD-35s-coupa-video1-ped-biker-f1672/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2810.16,
+    "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image is a static overhead view with no visible motion blur or displacement trails to distinguish between constant velocity and irregular maneuvering.\"\n}",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image is a static overhead view with no visible motion blur or displacement trails to distinguish between constant velocity and irregular maneuvering."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "coupa",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-coupa-video1-ped-biker-f1672",
+    "image": "data/SDD_MOT/train/SDD-35s-coupa-video1-ped-biker-f1672/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2546.08,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.0,\n  \"reason\": \"No biker or moving target is visible in the image to provide evidence for motion calibration.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.0,
+      "reason": "No biker or moving target is visible in the image to provide evidence for motion calibration."
+    },
+    "compiled": {
+      "accepted": false,
+      "reason": "below_confidence_threshold:0.3",
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.97,
+        0.03,
+        0.03,
+        0.97
+      ]
+    }
+  },
+  {
+    "scene": "gates",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-gates-video3-ped-biker-f491",
+    "image": "data/SDD_MOT/train/SDD-35s-gates-video3-ped-biker-f491/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2799.93,
+    "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians walking in various directions across a plaza and sidewalks, with some appearing to move straight and others potentially maneuvering around obstacles or changing paths.\"\n}",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows multiple pedestrians walking in various directions across a plaza and sidewalks, with some appearing to move straight and others potentially maneuvering around obstacles or changing paths."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "gates",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-gates-video3-ped-biker-f491",
+    "image": "data/SDD_MOT/train/SDD-35s-gates-video3-ped-biker-f491/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2136.95,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows cyclists on a road and near a roundabout, where both straight-line travel (CV) and maneuvering or turning (GRW) are visually plausible.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows cyclists on a road and near a roundabout, where both straight-line travel (CV) and maneuvering or turning (GRW) are visually plausible."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "little",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-little-video3-ped-biker-f5761",
+    "image": "data/SDD_MOT/train/SDD-35s-little-video3-ped-biker-f5761/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2481.08,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple pedestrians walking in various directions across the intersection, with some appearing to cross diagonally and others moving along paths, supporting both constant velocity and maneuvering motion models.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows multiple pedestrians walking in various directions across the intersection, with some appearing to cross diagonally and others moving along paths, supporting both constant velocity and maneuvering motion models."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "little",
+    "seq_rel": "data/SDD_MOT/train/SDD-35s-little-video3-ped-biker-f5761",
+    "image": "data/SDD_MOT/train/SDD-35s-little-video3-ped-biker-f5761/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2267.96,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.6,\n  \"reason\": \"Visible cyclists exhibit varied postures and trajectories, including straight paths and potential turns near the intersection, supporting both constant velocity and maneuvering models.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.6,
+      "reason": "Visible cyclists exhibit varied postures and trajectories, including straight paths and potential turns near the intersection, supporting both constant velocity and maneuvering models."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.2,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.9565,
+        0.0435,
+        0.0435,
+        0.9565
+      ]
+    }
+  },
+  {
+    "scene": "quad",
+    "seq_rel": "data/SDD_MOT/train/SDD-philip-quad-video1-ped-biker-f0",
+    "image": "data/SDD_MOT/train/SDD-philip-quad-video1-ped-biker-f0/img1/000001.jpg",
+    "target_type": "person",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 3251.93,
+    "raw_content": "{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows a single static frame with scattered individuals in an open plaza, providing no visual evidence to exclude either constant velocity or irregular maneuvering motion.\"\n}",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows a single static frame with scattered individuals in an open plaza, providing no visual evidence to exclude either constant velocity or irregular maneuvering motion."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  },
+  {
+    "scene": "quad",
+    "seq_rel": "data/SDD_MOT/train/SDD-philip-quad-video1-ped-biker-f0",
+    "image": "data/SDD_MOT/train/SDD-philip-quad-video1-ped-biker-f0/img1/000001.jpg",
+    "target_type": "biker",
+    "mode_ids": [
+      1,
+      2
+    ],
+    "model": "qwen3.8-flash",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "prompt_file": "experiments/prompts/scene_only_mode_descriptor_v1.txt",
+    "infer_ms": 2993.18,
+    "raw_content": "```json\n{\n  \"active_modes\": [1, 2],\n  \"excluded_modes\": [],\n  \"prior\": [0.5, 0.5],\n  \"confidence\": 0.9,\n  \"reason\": \"The image shows multiple cyclists in an open plaza area, where they could be either moving straight at a constant speed or maneuvering around obstacles and other people.\"\n}\n```",
+    "descriptor": {
+      "active_modes": [
+        1,
+        2
+      ],
+      "excluded_modes": [],
+      "prior": [
+        0.5,
+        0.5
+      ],
+      "confidence": 0.9,
+      "reason": "The image shows multiple cyclists in an open plaza area, where they could be either moving straight at a constant speed or maneuvering around obstacles and other people."
+    },
+    "compiled": {
+      "accepted": true,
+      "gamma": 2.8,
+      "guided_priors_pre_blend": [
+        0.5,
+        0.5
+      ],
+      "mode_priors": [
+        0.5,
+        0.5
+      ],
+      "transition_matrix": [
+        0.94975,
+        0.05025,
+        0.05025,
+        0.94975
+      ]
+    }
+  }
+]

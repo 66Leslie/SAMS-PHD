@@ -1,0 +1,87 @@
+{
+  "vlm_audit": {
+    "api_calls": 16,
+    "json_valid": 16,
+    "schema_accepted": 16,
+    "list_schema_fallbacks": 0,
+    "kappa_min_discards": 1,
+    "mean_lat_s": 2.47,
+    "min_conf": 0.0,
+    "fallback_details": [
+      "coupa/biker:below_confidence_threshold:0.3"
+    ],
+    "min_accepted_conf": 0.6
+  },
+  "sparse_8": {
+    "mean_fixed": 1.8212766722699216,
+    "mean_sams_qwen38": 1.8598487329076916,
+    "per_clip_pct": 2.849165120392448,
+    "ratio_mean_pct": 2.1178583806103575
+  },
+  "rows": [
+    {
+      "scene": "deathCircle",
+      "frames": 1050,
+      "gt_n": 0.87,
+      "fixed": 3.46173356875238,
+      "sams_qwen38": 3.490735370138094,
+      "delta_pct": 0.8377825967746613
+    },
+    {
+      "scene": "nexus",
+      "frames": 1050,
+      "gt_n": 0.25,
+      "fixed": 1.222779695978095,
+      "sams_qwen38": 1.3803805822466666,
+      "delta_pct": 12.88873922154125
+    },
+    {
+      "scene": "hyang",
+      "frames": 1050,
+      "gt_n": 0.769,
+      "fixed": 3.3136822825885726,
+      "sams_qwen38": 3.3244719539666656,
+      "delta_pct": 0.32560971324216437
+    },
+    {
+      "scene": "bookstore",
+      "frames": 1050,
+      "gt_n": 0.394,
+      "fixed": 0.9310900887028567,
+      "sams_qwen38": 0.8568214474438098,
+      "delta_pct": -7.976525812074085
+    },
+    {
+      "scene": "coupa",
+      "frames": 1050,
+      "gt_n": 0.189,
+      "fixed": 0.8410061436704762,
+      "sams_qwen38": 0.8202881955276188,
+      "delta_pct": -2.46347167601372
+    },
+    {
+      "scene": "gates",
+      "frames": 1050,
+      "gt_n": 0.567,
+      "fixed": 2.705952495467621,
+      "sams_qwen38": 2.7994914941895264,
+      "delta_pct": 3.4567864320818624
+    },
+    {
+      "scene": "little",
+      "frames": 1050,
+      "gt_n": 0.229,
+      "fixed": 1.5339733068638108,
+      "sams_qwen38": 1.5726790481676198,
+      "delta_pct": 2.5232343438193454
+    },
+    {
+      "scene": "quad",
+      "frames": 509,
+      "gt_n": 0.175,
+      "fixed": 0.5599957961355602,
+      "sams_qwen38": 0.6339217715815324,
+      "delta_pct": 13.201166143768106
+    }
+  ]
+}

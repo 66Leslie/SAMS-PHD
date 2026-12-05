@@ -1,0 +1,21 @@
+motion_model: 1  # reference only; actual model is selected by /phd_filter/motion/motion_models
+
+dt: 0.033  # ~30 fps
+
+# Person: use looser GRW noise for frequent direction/speed changes.
+cov_xx: 0.15
+cov_xy: 0.00
+cov_yy: 0.15
+
+birth_cov_xx: 0.15
+birth_cov_xy: 0.00
+birth_cov_yy: 0.15
+
+survival_prob: 0.995
+survival_dist: 1.0
+birth_rate: 0.02
+
+origin_x: -20.0
+origin_y: -15.0
+width: 40.0
+height: 30.0

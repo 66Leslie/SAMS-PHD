@@ -1,0 +1,29 @@
+motion_model: 2  # reference only; actual model is selected by /phd_filter/motion/motion_models
+
+dt: 0.033  # ~30 fps
+
+# Biker: medium CV noise, less constrained than car but more stable than person.
+cov_xx: 0.03
+cov_xy: 0.00
+cov_yy: 0.03
+
+cov_vxvx: 0.02
+cov_vxvy: 0.00
+cov_vyvy: 0.02
+
+# Looser birth velocity covariance keeps newborn velocity hypotheses diverse.
+birth_cov_xx: 0.03
+birth_cov_xy: 0.00
+birth_cov_yy: 0.03
+birth_cov_vxvx: 0.05
+birth_cov_vxvy: 0.00
+birth_cov_vyvy: 0.05
+
+survival_prob: 0.995
+survival_dist: 1.0
+birth_rate: 0.02
+
+origin_x: -20.0
+origin_y: -15.0
+width: 40.0
+height: 30.0

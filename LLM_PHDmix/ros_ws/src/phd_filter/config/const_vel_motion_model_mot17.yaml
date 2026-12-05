@@ -1,0 +1,33 @@
+motion_model: 2  # reference only; actual model is selected by /phd_filter/motion/motion_models
+
+dt: 0.033  # ~30 fps
+
+# Position noise
+cov_xx: 0.05
+cov_xy: 0.00
+cov_yy: 0.05
+
+# Velocity noise (used by const-vel model; ignored by GRW)
+cov_vxvx: 0.05
+cov_vxvy: 0.00
+cov_vyvy: 0.05
+
+# Birth covariance (decoupled from prediction covariance).
+# If omitted, runtime falls back to cov_* values above.
+birth_cov_xx: 0.05
+birth_cov_xy: 0.00
+birth_cov_yy: 0.05
+birth_cov_vxvx: 0.05
+birth_cov_vxvy: 0.00
+birth_cov_vyvy: 0.05
+
+survival_prob: 0.995
+survival_dist: 1.0  # used by GRW model; ignored by const-vel
+
+# Keep a small uniform birth rate so measurement births work even if default model is const-vel/static.
+birth_rate: 0.02
+
+origin_x: -20.0
+origin_y: -15.0
+width: 40.0
+height: 30.0

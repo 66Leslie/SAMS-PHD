@@ -1,0 +1,7 @@
+# Request
+string type
+int32 model_id  # 0=static, 1=GRW, 2=const-vel
+---
+# Response
+bool success
+string message

@@ -1,0 +1,281 @@
+<launch>
+  <arg name="sphd_root" default="$(optenv SPHD_ROOT /workspace/SPHD)" />
+
+  <arg name="seq" default="$(arg sphd_root)/data/SDD_MOT/train/SDD-35s-hyang-video2-ped-biker" />
+  <arg name="frame_start" default="1" />
+  <arg name="frame_end" default="-1" />
+  <arg name="map_width" default="40.0" />
+  <arg name="map_height" default="30.0" />
+  <arg name="grid_res" default="0.2" />
+  <arg name="num_targets" default="1.0" />
+  <arg name="birth_rate" default="0.01" />
+  <arg name="dt" default="0.0333333333" />
+  <arg name="publisher_rate" default="10.0" />
+  <arg name="post_run_sleep_sec" default="5.0" />
+  <arg name="defer_predict_until_first_measurement" default="true" />
+  <arg name="measurement_driven_predict" default="true" />
+  <arg name="measurement_dt" default="$(arg dt)" />
+  <arg name="measurement_predict_max_steps" default="4" />
+  <arg name="rebuild_predictor_on_first_measurement" default="true" />
+  <arg name="telemetry_enabled" default="true" />
+  <arg name="telemetry_support_threshold" default="0.5" />
+  <arg name="num_particles_birth" default="50" />
+  <arg name="num_particles_birth_per_measurement" default="10" />
+  <arg name="frac_birth_measurement" default="0.3" />
+  <arg name="rviz" default="false" />
+  <arg name="loop" default="false" />
+  <arg name="publish_image" default="true" />
+  <arg name="publish_empty_target_frame_marker" default="false" />
+  <arg name="image_topic" default="/mot17/image/compressed" />
+  <arg name="map_yaml" default="$(find maps)/empty_40x30/empty_40x30.yaml" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/debug/ospa_sdd_ped_biker_paramgen.txt" />
+  <arg name="ospa_peak_threshold" default="0.00001" />
+  <arg name="phd_filter_launch_prefix" default="" />
+
+  <arg name="sensor_config_file" default="$(find phd_sensor)/config/range_bearing_sensor_mot17_person_biker.yaml" />
+  <arg name="person_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17_person_loose.yaml" />
+  <arg name="person_cv_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17.yaml" />
+  <arg name="biker_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_biker_medium.yaml" />
+  <arg name="biker_grw_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17.yaml" />
+
+  <arg name="person_default_model_id" default="1" />
+  <arg name="biker_default_model_id" default="2" />
+  <arg name="person_mode_priors" default="[0.5, 0.5]" />
+  <arg name="biker_mode_priors" default="[0.5, 0.5]" />
+  <arg name="person_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+  <arg name="biker_transition_matrix" default="[0.97, 0.03, 0.03, 0.97]" />
+
+  <arg name="use_vlm_param_init" default="true" />
+  <arg name="wait_for_vlm_init" default="$(arg use_vlm_param_init)" />
+  <arg name="preserve_birth_rate" default="true" />
+  <arg name="apply_mode_params" default="true" />
+  <arg name="vlm_start_frame" default="1" />
+  <arg name="vlm_frame_stride" default="999999" />
+  <arg name="vlm_min_hold_frames" default="120" />
+  <arg name="vlm_confidence_threshold" default="0.0" />
+  <arg name="vlm_model" default="qwen3.8-flash" />
+  <arg name="vlm_api_base" default="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+  <arg name="vlm_api_key_env" default="DASHSCOPE_API_KEY" />
+  <arg name="vlm_timeout_sec" default="35.0" />
+  <arg name="vlm_trigger_topic" default="/vlm/trigger" />
+  <arg name="vlm_gate_topic" default="/vlm/applied" />
+  <arg name="vlm_applied_topic" default="/vlm/applied" />
+  <arg name="vlm_instruction_file" default="$(arg sphd_root)/experiments/prompts/scene_only_paramgen_v1.txt" />
+
+  <arg name="person_vlm_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_person.csv" />
+  <arg name="person_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_apply_person.csv" />
+  <arg name="biker_vlm_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_biker.csv" />
+  <arg name="biker_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_apply_biker.csv" />
+
+  <rosparam ns="phd_filter">
+    initialize_map: false
+    max_value: 0.05
+    map_frame: "map"
+    resample_method: 2
+    resample_every_n: 1
+    num_particles_max: 12000
+    motion:
+      dt: 0.0333333333
+      motion_models: {person: 1, biker: 2}
+  </rosparam>
+  <param name="phd_filter/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/num_particles_birth" type="int" value="$(arg num_particles_birth)" />
+  <param name="phd_filter/num_particles_birth_per_measurement" type="int" value="$(arg num_particles_birth_per_measurement)" />
+  <param name="phd_filter/frac_birth_measurement" type="double" value="$(arg frac_birth_measurement)" />
+  <param name="phd_filter/motion/motion_models/person" value="$(arg person_default_model_id)" />
+  <param name="phd_filter/motion/motion_models/biker" value="$(arg biker_default_model_id)" />
+  <param name="phd_filter/motion/dt" value="$(arg dt)" />
+
+  <group ns="phd_filter/motion/multimode" clear_params="true" />
+  <rosparam ns="phd_filter/motion/multimode" subst_value="true">
+    person:
+      enabled: true
+      model_ids: [1, 2]
+      mode_priors: $(arg person_mode_priors)
+      transition_matrix: $(arg person_transition_matrix)
+    biker:
+      enabled: true
+      model_ids: [1, 2]
+      mode_priors: $(arg biker_mode_priors)
+      transition_matrix: $(arg biker_transition_matrix)
+  </rosparam>
+
+  <rosparam file="$(arg sensor_config_file)" ns="phd_filter/sensor" command="load" />
+  <rosparam file="$(arg person_motion_config_file)" ns="phd_filter/motion/person" command="load" />
+  <rosparam file="$(arg biker_motion_config_file)" ns="phd_filter/motion/biker" command="load" />
+  <rosparam file="$(arg person_motion_config_file)" ns="phd_filter/motion/person/mode_1" command="load" />
+  <rosparam file="$(arg person_cv_motion_config_file)" ns="phd_filter/motion/person/mode_2" command="load" />
+  <rosparam file="$(arg biker_grw_motion_config_file)" ns="phd_filter/motion/biker/mode_1" command="load" />
+  <rosparam file="$(arg biker_motion_config_file)" ns="phd_filter/motion/biker/mode_2" command="load" />
+
+  <param name="phd_filter/motion/person/birth_rate" value="$(arg birth_rate)" />
+  <param name="phd_filter/motion/biker/birth_rate" value="$(arg birth_rate)" />
+  <param name="phd_filter/motion/person/mode_1/birth_rate" value="$(arg birth_rate)" />
+  <param name="phd_filter/motion/person/mode_2/birth_rate" value="$(arg birth_rate)" />
+  <param name="phd_filter/motion/biker/mode_1/birth_rate" value="$(arg birth_rate)" />
+  <param name="phd_filter/motion/biker/mode_2/birth_rate" value="$(arg birth_rate)" />
+
+  <param name="phd_filter/motion/person/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/person/mode_1/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/mode_1/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/mode_1/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/mode_1/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/mode_1/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/person/mode_2/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/person/mode_2/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/person/mode_2/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/person/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/person/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <param name="phd_filter/motion/biker/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_1/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/mode_1/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/mode_1/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/mode_1/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_1/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_2/dt" value="$(arg dt)" />
+  <param name="phd_filter/motion/biker/mode_2/width" value="$(arg map_width)" />
+  <param name="phd_filter/motion/biker/mode_2/height" value="$(arg map_height)" />
+  <param name="phd_filter/motion/biker/mode_2/origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+  <param name="phd_filter/motion/biker/mode_2/origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+
+  <node name="phd_filter" pkg="phd_filter" type="phd_filter_range_bearing_node" output="screen" launch-prefix="$(arg phd_filter_launch_prefix)">
+    <param name="num_targets" value="$(arg num_targets)" />
+    <param name="width" value="$(arg map_width)" />
+    <param name="height" value="$(arg map_height)" />
+    <param name="grid_res" value="$(arg grid_res)" />
+    <param name="origin_x" value="$(eval -1.0*arg('map_width')/2.0)" />
+    <param name="origin_y" value="$(eval -1.0*arg('map_height')/2.0)" />
+    <param name="map_frame" value="map" />
+    <param name="ospa_filename" value="$(arg ospa_filename)" />
+    <param name="ospa_peak_threshold" type="double" value="$(arg ospa_peak_threshold)" />
+    <param name="defer_predict_until_first_measurement" value="$(arg defer_predict_until_first_measurement)" />
+    <param name="measurement_driven_predict" value="$(arg measurement_driven_predict)" />
+    <param name="measurement_dt" value="$(arg measurement_dt)" />
+    <param name="measurement_predict_max_steps" value="$(arg measurement_predict_max_steps)" />
+    <param name="rebuild_predictor_on_first_measurement" value="$(arg rebuild_predictor_on_first_measurement)" />
+    <param name="telemetry_enabled" type="bool" value="$(arg telemetry_enabled)" />
+    <param name="telemetry_support_threshold" value="$(arg telemetry_support_threshold)" />
+    <param name="internal_switch/enabled" value="false" />
+  </node>
+
+  <node name="mot17_publisher_multiclass" pkg="mot17_tools" type="mot17_publisher_multiclass.py" output="screen" required="true" clear_params="true">
+    <param name="seq_path" value="$(arg seq)" />
+    <param name="frame_start" value="$(arg frame_start)" />
+    <param name="frame_end" value="$(arg frame_end)" />
+    <param name="map_width" value="$(arg map_width)" />
+    <param name="map_height" value="$(arg map_height)" />
+    <param name="map_frame" value="map" />
+    <param name="rate" value="$(arg publisher_rate)" />
+    <param name="loop" value="$(arg loop)" />
+    <param name="wait_for_subscribers" value="true" />
+    <param name="wait_timeout_sec" value="30.0" />
+    <param name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <param name="publish_measurements" value="true" />
+    <param name="publish_image" value="$(arg publish_image)" />
+    <param name="publish_empty_target_frame_marker" value="$(arg publish_empty_target_frame_marker)" />
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="default_type" value="person" />
+    <param name="allowed_types" value="" />
+    <rosparam param="class_id_to_type">{'1': 'person', '2': 'biker'}</rosparam>
+    <param name="wait_for_vlm_decision" value="$(arg wait_for_vlm_init)" />
+    <param name="vlm_decision_topic" value="/vlm/decision" />
+    <param name="vlm_gate_topic" value="$(arg vlm_gate_topic)" />
+    <param name="vlm_wait_for_frame" value="$(arg vlm_start_frame)" />
+    <param name="vlm_wait_timeout_sec" value="90.0" />
+    <param name="vlm_required_types" value="person,biker" />
+  </node>
+
+  <group if="$(arg use_vlm_param_init)">
+    <node name="vlm_motion_model_selector_person_paramgen" pkg="mot17_tools" type="vlm_motion_model_selector.py" output="screen">
+      <param name="type" value="person" />
+      <param name="start_frame" value="$(arg vlm_start_frame)" />
+      <param name="frame_stride" value="$(arg vlm_frame_stride)" />
+      <param name="min_hold_frames" value="$(arg vlm_min_hold_frames)" />
+      <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+      <param name="image_wait_sec" value="1.0" />
+      <param name="initial_model_id" value="$(arg person_default_model_id)" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="image_topic" value="$(arg image_topic)" />
+      <param name="api_base" value="$(arg vlm_api_base)" />
+      <param name="model" value="$(arg vlm_model)" />
+      <param name="api_key_env" value="$(arg vlm_api_key_env)" />
+      <param name="timeout_sec" value="$(arg vlm_timeout_sec)" />
+      <param name="log_csv" value="$(arg person_vlm_log_csv)" />
+      <param name="dry_run" value="true" />
+      <param name="response_mode" value="mode_descriptor" />
+      <param name="allowed_model_ids" value="1,2" />
+      <param name="external_trigger_enabled" value="true" />
+      <param name="trigger_topic" value="$(arg vlm_trigger_topic)" />
+      <param name="instruction_file" value="$(arg vlm_instruction_file)" />
+    </node>
+
+    <node name="vlm_motion_model_selector_biker_paramgen" pkg="mot17_tools" type="vlm_motion_model_selector.py" output="screen">
+      <param name="type" value="biker" />
+      <param name="start_frame" value="$(arg vlm_start_frame)" />
+      <param name="frame_stride" value="$(arg vlm_frame_stride)" />
+      <param name="min_hold_frames" value="$(arg vlm_min_hold_frames)" />
+      <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+      <param name="image_wait_sec" value="1.0" />
+      <param name="initial_model_id" value="$(arg biker_default_model_id)" />
+      <param name="frame_topic" value="/mot17/frame" />
+      <param name="image_topic" value="$(arg image_topic)" />
+      <param name="api_base" value="$(arg vlm_api_base)" />
+      <param name="model" value="$(arg vlm_model)" />
+      <param name="api_key_env" value="$(arg vlm_api_key_env)" />
+      <param name="timeout_sec" value="$(arg vlm_timeout_sec)" />
+      <param name="log_csv" value="$(arg biker_vlm_log_csv)" />
+      <param name="dry_run" value="true" />
+      <param name="response_mode" value="mode_descriptor" />
+      <param name="allowed_model_ids" value="1,2" />
+      <param name="external_trigger_enabled" value="true" />
+      <param name="trigger_topic" value="$(arg vlm_trigger_topic)" />
+      <param name="instruction_file" value="$(arg vlm_instruction_file)" />
+    </node>
+
+    <node name="vlm_multimodel_param_adapter_person_paramgen" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+      <param name="type" value="person" />
+      <param name="mode_ids" value="1,2" />
+      <param name="decision_topic" value="/vlm/decision" />
+      <param name="transition_service" value="/phd_filter/set_mode_transition" />
+      <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+      <param name="applied_topic" value="$(arg vlm_applied_topic)" />
+      <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+      <param name="mode_min_priors" value="[0.35, 0.20]" />
+      <param name="mode_max_priors" value="[0.80, 0.65]" />
+      <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+      <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+      <param name="log_csv" value="$(arg person_vlm_apply_log_csv)" />
+    </node>
+
+    <node name="vlm_multimodel_param_adapter_biker_paramgen" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+      <param name="type" value="biker" />
+      <param name="mode_ids" value="1,2" />
+      <param name="decision_topic" value="/vlm/decision" />
+      <param name="transition_service" value="/phd_filter/set_mode_transition" />
+      <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+      <param name="applied_topic" value="$(arg vlm_applied_topic)" />
+      <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+      <param name="mode_min_priors" value="[0.15, 0.55]" />
+      <param name="mode_max_priors" value="[0.45, 0.85]" />
+      <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+      <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+      <param name="log_csv" value="$(arg biker_vlm_apply_log_csv)" />
+    </node>
+  </group>
+
+  <node name="map_server" pkg="map_server" type="map_server" output="screen" args="$(arg map_yaml)" />
+
+  <group if="$(arg rviz)">
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mot17_tools)/launch/mot17_topics.rviz" />
+  </group>
+</launch>

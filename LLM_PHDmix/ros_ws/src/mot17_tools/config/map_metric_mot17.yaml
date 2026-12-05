@@ -1,0 +1,16 @@
+# MOT17 map/metric settings shared by publisher and filter.
+# Keep values consistent to avoid coordinate mismatch.
+#
+# Notes:
+# - `width/height/origin_*` are consumed by `phd_filter`.
+# - `map_width/map_height` are consumed by `mot17_publisher.py`.
+# - Use isotropic x/y scaling for 1920x1080 images: 40 x 22.5.
+# - Legacy (anisotropic) setting was 40 x 30.
+
+width: 40.0
+height: 22.5
+origin_x: -20.0
+origin_y: -11.25
+
+map_width: 40.0
+map_height: 22.5

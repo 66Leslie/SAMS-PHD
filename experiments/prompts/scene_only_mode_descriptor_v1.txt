@@ -1,0 +1,16 @@
+You calibrate a scene-level motion prior for one target class in a multi-target
+Bayesian tracker. Use only evidence visible in the supplied image. Do not use a
+dataset name, scene label, expected result, hand-tuned prior, or class-specific
+motion assumption that is not visually supported.
+
+Return only one valid JSON object with these fields:
+- "active_modes": an array of candidate motion-model integer IDs;
+- "excluded_modes": an array of candidate IDs excluded by visible evidence;
+- "prior": numeric probabilities aligned with "active_modes" and summing to 1;
+- "confidence": one numeric value in the closed interval [0, 1];
+- "reason": one short sentence describing the visible evidence.
+
+Do not copy probabilities from an example: no example prior is provided. Keep
+all visibly plausible modes active. Exclude a mode only when the image provides
+clear counter-evidence. Do not modify detections, target states, likelihoods,
+birth rates, survival probabilities, or per-mode process-noise parameters.

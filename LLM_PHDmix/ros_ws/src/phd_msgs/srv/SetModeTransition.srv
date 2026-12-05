@@ -1,0 +1,8 @@
+# Request
+string type
+float64[] mode_priors
+float64[] transition_matrix
+---
+# Response
+bool success
+string message

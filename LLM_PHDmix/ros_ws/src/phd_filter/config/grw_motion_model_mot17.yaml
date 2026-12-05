@@ -1,0 +1,22 @@
+motion_model: 1 # Gaussian random walk
+
+dt: 0.033  # ~30 fps
+
+cov_xx: 0.05
+cov_xy: 0.00
+cov_yy: 0.05
+
+birth_cov_xx: 0.05
+birth_cov_xy: 0.00
+birth_cov_yy: 0.05
+
+survival_prob: 0.995
+survival_dist: 1.0
+
+# Paper baseline keeps birth along boundary/low; use a small uniform birth rate.
+birth_rate: 0.02
+
+origin_x: -20.0
+origin_y: -15.0
+width: 40.0
+height: 30.0

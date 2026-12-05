@@ -1,0 +1,171 @@
+<launch>
+  <arg name="sphd_root" default="$(optenv SPHD_ROOT /workspace/SPHD)" />
+  <arg name="replay_source_dir" default="$(arg sphd_root)/runs/debug/20260418_exp7_rule_direct_conf0" />
+  <arg name="seq" default="$(arg sphd_root)/data/SDD_MOT/train/SDD-35s-nexus-ann11-video3-ped-biker-car-f4050" />
+  <arg name="frame_start" default="1" />
+  <arg name="frame_end" default="-1" />
+  <arg name="map_width" default="40.0" />
+  <arg name="map_height" default="60.33519553072626" />
+  <arg name="map_yaml" default="$(arg seq)/auto_map/empty_200x302.yaml" />
+  <arg name="publisher_rate" default="10.0" />
+  <arg name="post_run_sleep_sec" default="5.0" />
+  <arg name="measurement_source" default="gt" />
+  <arg name="det_file" default="$(arg seq)/det/det.txt" />
+  <arg name="frontend_det_conf_min" default="0.5" />
+  <arg name="frontend_use_detection_confidence" default="true" />
+  <arg name="frontend_bbox_jitter_px" default="1.5" />
+  <arg name="frontend_miss_rate_scale" default="1.0" />
+  <arg name="frontend_use_sensor_params" default="true" />
+  <arg name="sensor_config_file" default="$(find phd_sensor)/config/range_bearing_sensor_sdd_person_biker_car.yaml" />
+  <arg name="person_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17_person_loose.yaml" />
+  <arg name="person_cv_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17.yaml" />
+  <arg name="biker_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_biker_medium.yaml" />
+  <arg name="biker_grw_motion_config_file" default="$(find phd_filter)/config/grw_motion_model_mot17.yaml" />
+  <arg name="car_motion_config_file" default="$(find phd_filter)/config/const_vel_motion_model_mot17_car_tight.yaml" />
+  <arg name="static_motion_config_file" default="$(find phd_filter)/config/static_motion_model.yaml" />
+  <arg name="use_posterior_adaptation" default="true" />
+  <arg name="wait_for_vlm_init" default="true" />
+  <arg name="preserve_birth_rate" default="false" />
+  <arg name="apply_mode_params" default="true" />
+  <arg name="adaptation_learning_mode" default="rule" />
+  <arg name="person_adaptation_learning_mode" default="$(arg adaptation_learning_mode)" />
+  <arg name="biker_adaptation_learning_mode" default="$(arg adaptation_learning_mode)" />
+  <arg name="car_adaptation_learning_mode" default="$(arg adaptation_learning_mode)" />
+  <arg name="adaptation_use_telemetry" default="true" />
+  <arg name="adaptation_enable_reset" default="false" />
+  <arg name="adaptation_update_every_frames" default="10" />
+  <arg name="adaptation_action_hold_frames" default="10" />
+  <arg name="vlm_confidence_threshold" default="0.0" />
+  <arg name="person_mode_min_priors" default="[0.35, 0.20]" />
+  <arg name="person_mode_max_priors" default="[0.80, 0.65]" />
+  <arg name="biker_mode_min_priors" default="[0.15, 0.55]" />
+  <arg name="biker_mode_max_priors" default="[0.45, 0.85]" />
+  <arg name="car_static_prior_cap" default="0.80" />
+  <arg name="car_mode_min_priors" default="[0.45, 0.15]" />
+  <arg name="car_mode_max_priors" default="[0.85, 0.55]" />
+  <arg name="ospa_filename" default="$(arg sphd_root)/runs/debug/ospa_nexus_multiclass_all_paramgen_exp6family_replay.txt" />
+  <arg name="rng_seed" default="0" />
+  <arg name="timing_filename" default="" />
+  <arg name="replay_mode" default="init_only" />
+  <arg name="replay_csv_prefix" default="" />
+  <arg name="diag_strength_default" default="0.90" />
+  <arg name="diag_strength_min" default="0.70" />
+  <arg name="person_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_apply_person.csv" />
+  <arg name="person_adaptation_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_posterior_person.csv" />
+  <arg name="biker_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_apply_biker.csv" />
+  <arg name="biker_adaptation_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_posterior_biker.csv" />
+  <arg name="car_vlm_apply_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_apply_car.csv" />
+  <arg name="car_adaptation_log_csv" default="$(arg sphd_root)/runs/debug/vlm_paramgen_posterior_car.csv" />
+
+  <include file="$(arg sphd_root)/LLM_PHDmix/ros_ws/src/mot17_tools/launch/sdd_nexus_multiclass_all_paramgen_exp6family.launch">
+    <arg name="sphd_root" value="$(arg sphd_root)" />
+    <arg name="seq" value="$(arg seq)" />
+    <arg name="frame_start" value="$(arg frame_start)" />
+    <arg name="frame_end" value="$(arg frame_end)" />
+    <arg name="map_width" value="$(arg map_width)" />
+    <arg name="map_height" value="$(arg map_height)" />
+    <arg name="map_yaml" value="$(arg map_yaml)" />
+    <arg name="publisher_rate" value="$(arg publisher_rate)" />
+    <arg name="post_run_sleep_sec" value="$(arg post_run_sleep_sec)" />
+    <arg name="measurement_source" value="$(arg measurement_source)" />
+    <arg name="det_file" value="$(arg det_file)" />
+    <arg name="frontend_det_conf_min" value="$(arg frontend_det_conf_min)" />
+    <arg name="frontend_use_detection_confidence" value="$(arg frontend_use_detection_confidence)" />
+    <arg name="frontend_bbox_jitter_px" value="$(arg frontend_bbox_jitter_px)" />
+    <arg name="frontend_miss_rate_scale" value="$(arg frontend_miss_rate_scale)" />
+    <arg name="frontend_use_sensor_params" value="$(arg frontend_use_sensor_params)" />
+    <arg name="sensor_config_file" value="$(arg sensor_config_file)" />
+    <arg name="person_motion_config_file" value="$(arg person_motion_config_file)" />
+    <arg name="person_cv_motion_config_file" value="$(arg person_cv_motion_config_file)" />
+    <arg name="biker_motion_config_file" value="$(arg biker_motion_config_file)" />
+    <arg name="biker_grw_motion_config_file" value="$(arg biker_grw_motion_config_file)" />
+    <arg name="car_motion_config_file" value="$(arg car_motion_config_file)" />
+    <arg name="static_motion_config_file" value="$(arg static_motion_config_file)" />
+    <arg name="use_vlm_param_init" value="false" />
+    <arg name="use_posterior_adaptation" value="$(arg use_posterior_adaptation)" />
+    <arg name="wait_for_vlm_init" value="$(arg wait_for_vlm_init)" />
+    <arg name="adaptation_learning_mode" value="$(arg adaptation_learning_mode)" />
+    <arg name="person_adaptation_learning_mode" value="$(arg person_adaptation_learning_mode)" />
+    <arg name="biker_adaptation_learning_mode" value="$(arg biker_adaptation_learning_mode)" />
+    <arg name="car_adaptation_learning_mode" value="$(arg car_adaptation_learning_mode)" />
+    <arg name="adaptation_use_telemetry" value="$(arg adaptation_use_telemetry)" />
+    <arg name="adaptation_enable_reset" value="$(arg adaptation_enable_reset)" />
+    <arg name="adaptation_update_every_frames" value="$(arg adaptation_update_every_frames)" />
+    <arg name="adaptation_action_hold_frames" value="$(arg adaptation_action_hold_frames)" />
+    <arg name="vlm_confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <arg name="vlm_gate_topic" value="/vlm/decision_applied" />
+    <arg name="ospa_filename" value="$(arg ospa_filename)" />
+    <arg name="rng_seed" value="$(arg rng_seed)" />
+    <arg name="timing_filename" value="$(arg timing_filename)" />
+    <arg name="person_vlm_apply_log_csv" value="$(arg person_vlm_apply_log_csv)" />
+    <arg name="person_adaptation_log_csv" value="$(arg person_adaptation_log_csv)" />
+    <arg name="biker_vlm_apply_log_csv" value="$(arg biker_vlm_apply_log_csv)" />
+    <arg name="biker_adaptation_log_csv" value="$(arg biker_adaptation_log_csv)" />
+    <arg name="car_vlm_apply_log_csv" value="$(arg car_vlm_apply_log_csv)" />
+    <arg name="car_adaptation_log_csv" value="$(arg car_adaptation_log_csv)" />
+  </include>
+
+  <node name="vlm_decision_replay_paramgen" pkg="mot17_tools" type="vlm_decision_replay.py" output="screen">
+    <param name="source_dir" value="$(arg replay_source_dir)" />
+    <param name="replay_mode" value="$(arg replay_mode)" />
+    <param name="csv_prefix" value="$(arg replay_csv_prefix)" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="initial_delay_sec" value="1.5" />
+    <param name="repeat_count" value="1" />
+    <param name="repeat_interval_sec" value="0.6" />
+    <param name="keep_alive_sec" value="3.0" />
+    <param name="frame" value="1" />
+  </node>
+
+  <node name="vlm_multimodel_param_adapter_person_replay" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+    <param name="type" value="person" />
+    <param name="mode_ids" value="1,2" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="transition_service" value="/phd_filter/set_mode_transition" />
+    <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+    <param name="applied_topic" value="/vlm/decision_applied" />
+    <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <param name="diag_strength_default" value="$(arg diag_strength_default)" />
+    <param name="diag_strength_min" value="$(arg diag_strength_min)" />
+    <param name="mode_min_priors" value="$(arg person_mode_min_priors)" />
+    <param name="mode_max_priors" value="$(arg person_mode_max_priors)" />
+    <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <param name="log_csv" value="$(arg person_vlm_apply_log_csv)" />
+  </node>
+
+  <node name="vlm_multimodel_param_adapter_biker_replay" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+    <param name="type" value="biker" />
+    <param name="mode_ids" value="1,2" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="transition_service" value="/phd_filter/set_mode_transition" />
+    <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+    <param name="applied_topic" value="/vlm/decision_applied" />
+    <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <param name="diag_strength_default" value="$(arg diag_strength_default)" />
+    <param name="diag_strength_min" value="$(arg diag_strength_min)" />
+    <param name="mode_min_priors" value="$(arg biker_mode_min_priors)" />
+    <param name="mode_max_priors" value="$(arg biker_mode_max_priors)" />
+    <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <param name="log_csv" value="$(arg biker_vlm_apply_log_csv)" />
+  </node>
+
+  <node name="vlm_multimodel_param_adapter_car_replay" pkg="mot17_tools" type="vlm_multimodel_param_adapter.py" output="screen">
+    <param name="type" value="car" />
+    <param name="mode_ids" value="0,2" />
+    <param name="decision_topic" value="/vlm/decision" />
+    <param name="transition_service" value="/phd_filter/set_mode_transition" />
+    <param name="params_service" value="/phd_filter/set_mode_motion_params" />
+    <param name="applied_topic" value="/vlm/decision_applied" />
+    <param name="confidence_threshold" value="$(arg vlm_confidence_threshold)" />
+    <param name="diag_strength_default" value="$(arg diag_strength_default)" />
+    <param name="diag_strength_min" value="$(arg diag_strength_min)" />
+    <param name="static_prior_cap" value="$(arg car_static_prior_cap)" />
+    <param name="mode_min_priors" value="$(arg car_mode_min_priors)" />
+    <param name="mode_max_priors" value="$(arg car_mode_max_priors)" />
+    <param name="apply_mode_params" value="$(arg apply_mode_params)" />
+    <param name="preserve_birth_rate" value="$(arg preserve_birth_rate)" />
+    <param name="log_csv" value="$(arg car_vlm_apply_log_csv)" />
+  </node>
+</launch>

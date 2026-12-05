@@ -1,0 +1,33 @@
+services:
+  sphd-noetic:
+    build:
+      context: .
+      dockerfile: docker/noetic/Dockerfile
+    image: sphd:noetic
+    container_name: sphd-noetic
+    network_mode: host
+    stdin_open: true
+    tty: true
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace/SPHD/LLM_PHDmix
+    environment:
+      DISPLAY: "${DISPLAY}"
+      SPHD_ROOT: /workspace/SPHD
+      ROS_MASTER_URI: http://127.0.0.1:11311
+      ROS_IP: 127.0.0.1
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - ..:/workspace/SPHD
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - sphd_ros_build:/opt/sphd/build
+      - sphd_ros_devel:/opt/sphd/devel
+      - sphd_ros_install:/opt/sphd/install
+      - sphd_ros_logs:/opt/sphd/logs
+      - sphd_ros_home:/opt/sphd/ros_home
+
+volumes:
+  sphd_ros_build:
+  sphd_ros_devel:
+  sphd_ros_install:
+  sphd_ros_logs:
+  sphd_ros_home:
